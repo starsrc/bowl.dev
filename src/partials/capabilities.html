@@ -1,0 +1,289 @@
+<section id="capabilities" class="capabilities-section" aria-labelledby="capabilities-heading">
+  <div class="capabilities-inner">
+    <header class="capabilities-header">
+      <div class="capabilities-heading-group">
+        <p class="capabilities-eyebrow">[ THE RUNTIME ]</p>
+        <h2 id="capabilities-heading" class="capabilities-title">Everything your agent needs.</h2>
+      </div>
+      <p class="capabilities-lead">
+        One isolated sandbox per session, backed by versioned CoW volumes. Run code, control the network, inject secrets, fork state, or merge cleanly back to main.
+      </p>
+    </header>
+
+    <div class="cap-bento">
+      <!-- Row 1, Card 1: Execution -->
+      <article class="cap-card cap-card--execution">
+        <div class="cap-visual cap-visual--execution">
+          <div class="cap-terminal" aria-hidden="true">
+            <div class="cap-terminal-bar">
+              <span class="cap-terminal-title">vsock /home/user</span>
+            </div>
+            <div class="cap-terminal-body">
+              <div class="cap-terminal-prompt">
+                <svg class="cap-terminal-chevron" width="10" height="14" viewBox="0 0 10 14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M2 2L7.5 7L2 12" fill="none" stroke="#85888E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <code class="cap-terminal-cmd">python analyze.py sales.csv</code>
+                <span class="cap-terminal-cursor"></span>
+              </div>
+              <div class="cap-terminal-output" aria-hidden="true">
+                <span class="cap-terminal-out-line cap-terminal-out-line--1"></span>
+                <span class="cap-terminal-out-line cap-terminal-out-line--2"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cap-footer">
+          <div class="cap-meta">
+            <h3 class="cap-title">Execution</h3>
+            <p class="cap-desc">Firecracker microVMs, vsock exec, and sub-second boot.</p>
+          </div>
+          <a
+            class="cap-link"
+            href="https://github.com/starsrc/bowl/blob/main/docs/docs/guide/sandboxes.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LEARN MORE <span aria-hidden="true">→</span><span class="cap-sr-only"> about Execution</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Row 1, Card 2: Network -->
+      <article class="cap-card cap-card--network">
+        <div class="cap-visual cap-visual--network" aria-hidden="true">
+          <div class="cap-net-row cap-net-row--active">
+            <span class="cap-net-port">:3000</span>
+            <span class="cap-net-wire"></span>
+            <span class="cap-net-url">
+              <svg class="cap-net-trace" width="100%" height="100%" aria-hidden="true">
+                <rect class="cap-net-trace-rect" x="0" y="0" width="100%" height="100%" rx="4" fill="none" pathLength="100" />
+              </svg>
+              <span class="cap-net-dot"></span>
+              <span class="cap-net-url-text">https://3000-{sandbox_id}.bowl.run</span>
+            </span>
+          </div>
+          <div class="cap-net-row cap-net-row--muted">
+            <span class="cap-net-port">:8080</span>
+            <span class="cap-net-wire"></span>
+            <span class="cap-net-url">
+              <span class="cap-net-dot"></span>
+              <span class="cap-net-url-text">https://8080-{sandbox_id}.bowl.run</span>
+            </span>
+          </div>
+          <div class="cap-net-egress">
+            <div class="cap-net-egress-row cap-net-egress-row--allow">
+              <span class="cap-net-egress-heading">EGRESS</span>
+              <span class="cap-net-egress-action">allow</span>
+              <span class="cap-net-egress-value cap-net-egress-value--allow">api.github.com, pypi.org</span>
+            </div>
+            <div class="cap-net-egress-row">
+              <span class="cap-net-egress-heading"></span>
+              <span class="cap-net-egress-action">deny</span>
+              <span class="cap-net-egress-value">0.0.0.0/0 · private IPs</span>
+            </div>
+          </div>
+        </div>
+        <div class="cap-footer">
+          <div class="cap-meta">
+            <h3 class="cap-title">Network</h3>
+            <p class="cap-desc">Subdomain ingress and fail-closed TAP/eBPF egress policies.</p>
+          </div>
+          <a
+            class="cap-link"
+            href="https://github.com/starsrc/bowl/blob/main/docs/docs/guide/ingress.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LEARN MORE <span aria-hidden="true">→</span><span class="cap-sr-only"> about Network</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Row 2, Card 3: Versioned Volumes -->
+      <article class="cap-card cap-card--volumes">
+        <div class="cap-visual cap-visual--volumes" aria-hidden="true">
+          <div class="cap-tree">
+            <span class="cap-tree-root">/vol/checkout-app</span>
+            <div class="cap-tree-branch cap-tree-branch--l1">
+              <span class="cap-tree-dir">app/</span>
+              <span class="cap-tree-dir">data/</span>
+              <div class="cap-tree-branch cap-tree-branch--l2">
+                <span class="cap-tree-file">sales.csv</span>
+                <div class="cap-tree-file-row">
+                  <span class="cap-tree-file cap-tree-file--active">report.pdf</span>
+                  <span class="cap-tree-dot"></span>
+                  <span class="cap-tree-commit">committed · c2</span>
+                </div>
+                <span class="cap-tree-file cap-tree-file--plot">plot.png</span>
+              </div>
+            </div>
+            <div class="cap-tree-footer">
+              <span class="cap-tree-ref">refs/main → 3-way merge</span>
+            </div>
+          </div>
+        </div>
+        <div class="cap-footer cap-footer--compact">
+          <div class="cap-meta">
+            <h3 class="cap-title">Versioned Volumes</h3>
+            <p class="cap-desc">Git-like commit DAG, branches, diff, and 3-way merge.</p>
+          </div>
+          <a
+            class="cap-link cap-link--compact"
+            href="https://github.com/starsrc/bowl/blob/main/docs/docs/guide/volumes.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LEARN MORE <span aria-hidden="true">→</span><span class="cap-sr-only"> about Versioned Volumes</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Row 2, Card 4: Tasks & Audit -->
+      <article class="cap-card cap-card--tasks">
+        <div class="cap-visual cap-visual--tasks">
+          <svg
+            class="cap-sparkline"
+            width="372"
+            height="168"
+            viewBox="0 0 372 168"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Outbox task latency sparkline showing p95 at 118ms with redacted audit log telemetry"
+          >
+            <line class="cap-spark-grid" x1="0" y1="36" x2="372" y2="36" stroke-dasharray="3 4" />
+            <line class="cap-spark-grid" x1="0" y1="88" x2="372" y2="88" stroke-dasharray="3 4" />
+            <line class="cap-spark-base" x1="0" y1="140" x2="372" y2="140" />
+            <path class="cap-spark-area" d="M 10 124 L 46 112 L 82 68 L 118 96 L 154 82 L 190 92 L 226 60 L 262 80 L 298 46 L 334 72 L 362 60 L 362 140 L 10 140 Z" />
+            <path class="cap-spark-line" d="M 10 124 L 46 112 L 82 68 L 118 96 L 154 82 L 190 92 L 226 60 L 262 80 L 298 46 L 334 72 L 362 60" fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="100" />
+            <line class="cap-spark-marker" x1="298" y1="46" x2="298" y2="140" stroke-dasharray="2 3" />
+            <circle class="cap-spark-ring" cx="298" cy="46" r="4" />
+            <circle class="cap-spark-dot" cx="298" cy="46" r="4" />
+            <text class="cap-spark-p95" x="292" y="34" text-anchor="end">p95 118ms</text>
+            <text class="cap-spark-axis" x="10" y="158">OUTBOX</text>
+            <text class="cap-spark-axis" x="362" y="158" text-anchor="end">REDACTED AUDIT</text>
+          </svg>
+        </div>
+        <div class="cap-footer cap-footer--compact">
+          <div class="cap-meta">
+            <h3 class="cap-title">Tasks &amp; Audit</h3>
+            <p class="cap-desc">Outbox tasks, lease retries, and redacted audit logs.</p>
+          </div>
+          <a
+            class="cap-link cap-link--compact"
+            href="https://github.com/starsrc/bowl/blob/main/docs/docs/reference/operations-and-tasks.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LEARN MORE <span aria-hidden="true">→</span><span class="cap-sr-only"> about Tasks and Audit</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Row 2, Card 5: Secrets vault -->
+      <article class="cap-card cap-card--secrets">
+        <div class="cap-visual cap-visual--secrets" aria-hidden="true">
+          <div class="cap-vault-box cap-vault-sandbox">
+            <span class="cap-vault-label">SANDBOX</span>
+            <span class="cap-vault-method">POST /v1/charges</span>
+            <span class="cap-vault-header">Authorization: <span class="cap-vault-var">$STRIPE_KEY</span></span>
+          </div>
+          <div class="cap-vault-arrow-wrap">
+            <svg class="cap-vault-arrow" width="12" height="24" viewBox="0 0 12 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <line class="cap-vault-arrow-stem" x1="6" y1="0" x2="6" y2="20" stroke-width="1.2" pathLength="100" />
+              <path class="cap-vault-arrow-head" d="M2.5 16.5L6 20.5L9.5 16.5" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" pathLength="100" />
+            </svg>
+          </div>
+          <div class="cap-vault-box cap-vault-proxy">
+            <span class="cap-vault-label cap-vault-label--accent">EGRESS PROXY</span>
+            <span class="cap-vault-method">POST /v1/charges</span>
+            <span class="cap-vault-header cap-vault-secret">Authorization: <span class="cap-vault-token">sk_live_••••••••</span></span>
+          </div>
+        </div>
+        <div class="cap-footer cap-footer--compact">
+          <div class="cap-meta">
+            <h3 class="cap-title">Secrets vault</h3>
+            <p class="cap-desc">AES-256-GCM keys injected at proxy, never read in VM.</p>
+          </div>
+          <a
+            class="cap-link cap-link--compact"
+            href="https://github.com/starsrc/bowl/blob/main/docs/docs/guide/egress-and-secrets.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LEARN MORE <span aria-hidden="true">→</span><span class="cap-sr-only"> about Secrets vault</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Row 3, Card 6: Lifecycle -->
+      <article class="cap-card cap-card--lifecycle">
+        <div class="cap-visual cap-visual--lifecycle">
+          <div class="cap-lifecycle-scroll">
+            <svg
+              class="cap-lifecycle-svg"
+              width="1248"
+              height="128"
+              viewBox="0 0 1248 128"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Sandbox lifecycle timeline from Boot in 118ms, Hot-Commit zero-block, Snapshot sealed with zstd, and Checkpoint base plus upper, forking into branches/exp-1"
+            >
+              <line class="cap-lc-line-solid" x1="0" y1="64" x2="296" y2="64" />
+              <line class="cap-lc-line-dash" x1="296" y1="64" x2="574" y2="64" stroke-dasharray="3 4" />
+              <line class="cap-lc-line-strong" x1="574" y1="64" x2="852" y2="64" />
+
+              <line class="cap-lc-progress cap-lc-progress--1" x1="0" y1="64" x2="296" y2="64" pathLength="100" />
+              <line class="cap-lc-progress-dash" x1="296" y1="64" x2="574" y2="64" stroke-dasharray="3 4" />
+              <line class="cap-lc-progress cap-lc-progress--2" x1="574" y1="64" x2="852" y2="64" pathLength="100" />
+
+              <path class="cap-lc-fork cap-lc-fork-outer cap-lc-fork--1" d="M 852 64 C 928 64 942 18 1020 18 L 1244 18" fill="none" pathLength="100" />
+              <path class="cap-lc-fork cap-lc-fork-inner cap-lc-fork--2" d="M 852 64 C 928 64 948 48 1020 48 L 1244 48" fill="none" pathLength="100" />
+              <path class="cap-lc-fork cap-lc-fork-inner cap-lc-fork--3" d="M 852 64 C 928 64 948 80 1020 80 L 1244 80" fill="none" pathLength="100" />
+              <path class="cap-lc-fork cap-lc-fork-outer cap-lc-fork--4" d="M 852 64 C 928 64 942 110 1020 110 L 1244 110" fill="none" pathLength="100" />
+
+              <circle class="cap-lc-fork-dot cap-lc-fork-dot--1" cx="1244" cy="18" r="2.6" />
+              <circle class="cap-lc-fork-dot cap-lc-fork-dot--2" cx="1244" cy="48" r="2.2" />
+              <circle class="cap-lc-fork-dot cap-lc-fork-dot--3" cx="1244" cy="80" r="2.2" />
+              <circle class="cap-lc-fork-dot cap-lc-fork-dot--4" cx="1244" cy="110" r="2.6" />
+
+              <circle class="cap-lc-boot-outer" cx="48" cy="64" r="5" />
+              <circle class="cap-lc-boot-inner" cx="48" cy="64" r="2" />
+              <text class="cap-lc-label cap-lc-label--1" x="48" y="92" text-anchor="middle">BOOT</text>
+              <text class="cap-lc-sub" x="48" y="106" text-anchor="middle">118ms</text>
+
+              <circle class="cap-lc-node cap-lc-node--2" cx="296" cy="64" r="5" />
+              <text class="cap-lc-label cap-lc-label--2" x="296" y="92" text-anchor="middle">HOT-COMMIT</text>
+              <text class="cap-lc-sub" x="296" y="106" text-anchor="middle">ZERO-BLOCK</text>
+
+              <circle class="cap-lc-node cap-lc-node--3" cx="574" cy="64" r="5" />
+              <text class="cap-lc-label cap-lc-label--3" x="574" y="92" text-anchor="middle">SNAPSHOT</text>
+              <text class="cap-lc-sub" x="574" y="106" text-anchor="middle">SEALED · ZSTD</text>
+
+              <rect class="cap-lc-checkpoint" x="844" y="56" width="16" height="16" rx="2" />
+              <rect class="cap-lc-checkpoint-ring" x="844" y="56" width="16" height="16" rx="2" fill="none" />
+              <text class="cap-lc-label cap-lc-label--cp" x="852" y="92" text-anchor="middle">CHECKPOINT</text>
+              <text class="cap-lc-sub cap-lc-sub--cp" x="852" y="106" text-anchor="middle">BASE + UPPER</text>
+
+              <text class="cap-lc-fork-label" x="1028" y="11">FORK · branches/exp-1</text>
+            </svg>
+          </div>
+        </div>
+        <div class="cap-footer">
+          <div class="cap-meta">
+            <h3 class="cap-title">Lifecycle</h3>
+            <p class="cap-desc">Hot-commit, snapshot, fork in milliseconds, and merge back cleanly.</p>
+          </div>
+          <a
+            class="cap-link"
+            href="https://github.com/starsrc/bowl/blob/main/docs/docs/architecture.md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LEARN MORE <span aria-hidden="true">→</span><span class="cap-sr-only"> about Lifecycle</span>
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

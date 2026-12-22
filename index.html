@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bowl.dev — Sandboxes and durable disks for AI agents</title>
+    <meta
+      name="description"
+      content="Sandboxes and durable disks for AI. Run code on demand in Firecracker microVMs, keep versioned files between calls, fork in milliseconds, and merge cleanly back to main."
+    />
+    <meta name="theme-color" content="#FFFFFD" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..700;1,600..700&family=JetBrains+Mono:wght@400..700&display=swap"
+    />
+    <script>
+      (function () {
+        var seen = false;
+        try {
+          seen = localStorage.getItem("bowl_intro_seen") === "1";
+        } catch (_) {}
+        try {
+          var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (!seen && !rm && !window.location.hash && !document.hidden) {
+            document.documentElement.classList.add("is-intro-active");
+          }
+        } catch (_) {}
+      })();
+    </script>
+    <style id="intro-critical-css">
+      @layer reset, base, theme, components, utilities;
+      @layer base {
+        html,
+        body {
+          margin: 0;
+          background-color: #FFFFFD;
+          color: #111317;
+        }
+      }
+      html.is-intro-active {
+        background-color: #142119;
+      }
+      #intro-overlay {
+        display: none;
+      }
+      html.is-intro-active:not(.is-intro-unlocked) {
+        overflow: hidden;
+      }
+      html.is-intro-active #intro-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 900;
+        pointer-events: auto;
+        touch-action: none;
+        overscroll-behavior: none;
+        background: transparent;
+      }
+      html.is-intro-active .intro-stage {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background-color: #142119;
+        background-image:
+          radial-gradient(ellipse 56% 52% at 84% 26%, color-mix(in oklab, #326A3C 68%, transparent) 0%, transparent 66%),
+          radial-gradient(ellipse 48% 58% at 22% 74%, color-mix(in oklab, #2A5B33 62%, transparent) 0%, transparent 68%),
+          radial-gradient(ellipse 42% 44% at 56% 56%, color-mix(in oklab, #244D2A 44%, transparent) 0%, transparent 72%),
+          radial-gradient(ellipse 60% 55% at 8% 12%, color-mix(in oklab, #0F1A14 78%, transparent) 0%, transparent 68%),
+          radial-gradient(ellipse 52% 48% at 92% 92%, color-mix(in oklab, #101C15 72%, transparent) 0%, transparent 65%),
+          linear-gradient(128deg, #142119 0%, #1B3123 36%, #22422A 68%, #1B3423 100%);
+        clip-path: inset(0px 0px 0px 0px round 0px);
+        will-change: clip-path;
+      }
+      html.is-intro-active:not(.is-intro-unlocked) .hero__card {
+        overflow: visible;
+      }
+      html.is-intro-active:not(.is-intro-unlocked) .hero__visual,
+      html.is-intro-active:not(.is-intro-unlocked) .hero__top,
+      html.is-intro-active:not(.is-intro-unlocked) .hero__motion-toggle {
+        z-index: 910;
+      }
+      html.is-intro-active:not(.is-intro-ready) .hero__ribbon {
+        opacity: 0;
+      }
+      html.is-intro-active .site-header,
+      html.is-intro-active .hero__pill-row,
+      html.is-intro-active .hero__title,
+      html.is-intro-active .hero__subtitle,
+      html.is-intro-active .hero__actions,
+      html.is-intro-active .checkpoint-label,
+      html.is-intro-active .hero__motion-toggle {
+        opacity: 0;
+      }
+      html.is-intro-active:not(.is-intro-interactive) .hero__top,
+      html.is-intro-active:not(.is-intro-interactive) .hero__visual,
+      html.is-intro-active:not(.is-intro-interactive) .hero__motion-toggle {
+        pointer-events: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #intro-overlay {
+          display: none !important;
+        }
+        html.is-intro-active {
+          overflow: visible !important;
+        }
+        html.is-intro-active .hero__visual,
+        html.is-intro-active .hero__ribbon,
+        html.is-intro-active .site-header,
+        html.is-intro-active .hero__pill-row,
+        html.is-intro-active .hero__title,
+        html.is-intro-active .hero__subtitle,
+        html.is-intro-active .hero__actions,
+        html.is-intro-active .checkpoint-label,
+        html.is-intro-active .hero__motion-toggle {
+          opacity: 1 !important;
+          pointer-events: auto !important;
+        }
+      }
+    </style>
+    <noscript>
+      <style>
+        #intro-overlay {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body id="top">
+    <div id="intro-overlay" aria-hidden="true">
+      <div class="intro-stage">
+        <div class="intro-atmosphere"></div>
+      </div>
+    </div>
+
+    <a class="skip-link visually-hidden" href="#main">Skip to main content</a>
+
+    <div class="header-sentinel" aria-hidden="true"></div>
+    <div class="site-header-sticky">
+      <header class="site-header">
+        <div class="site-header__inner">
+          <div class="site-header__left">
+            <a class="brand-mark" href="#top" aria-label="Bowl.dev home">
+              <span class="brand-mark__word">Bowl</span><span class="brand-mark__suffix">.dev</span>
+            </a>
+
+            <nav class="primary-nav" aria-label="Primary">
+              <button
+                type="button"
+                class="nav-toggle"
+                popovertarget="site-menu"
+                popovertargetaction="toggle"
+                aria-controls="site-menu"
+                aria-expanded="false"
+                aria-label="Open menu"
+              >
+                <svg
+                  class="nav-toggle__icon nav-toggle__icon--menu"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 5.5H17M3 10H17M3 14.5H17"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <svg
+                  class="nav-toggle__icon nav-toggle__icon--close"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 5L15 15M15 5L5 15"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </button>
+
+              <div id="site-menu" class="nav-menu" popover="auto">
+                <ul class="nav-list" role="list">
+                  <li><a class="nav-link" href="#capabilities">Features</a></li>
+                  <li><a class="nav-link" href="#sdk">SDK</a></li>
+                  <li><a class="nav-link" href="#pricing">Pricing</a></li>
+                  <li>
+                    <a
+                      class="nav-link"
+                      href="https://github.com/starsrc/bowl#readme"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Docs
+                    </a>
+                  </li>
+                </ul>
+                <div class="nav-menu__mobile-actions">
+                  <a
+                    class="btn btn--ghost btn--sm"
+                    href="https://github.com/starsrc/bowl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                  </a>
+                  <a class="btn btn--primary btn--sm" href="#sdk">
+                    <span>Get started</span>
+                    <span class="btn-arrow" aria-hidden="true">
+                      <svg class="btn-arrow__svg" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                        <g class="btn-arrow__glyph">
+                          <path class="btn-arrow__stem" pathLength="1" d="M10.8 7H3.2" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+                          <path class="btn-arrow__head" d="M7.3 3.5L10.8 7L7.3 10.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+                        </g>
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+              </div>
+            </nav>
+          </div>
+
+          <div class="site-header__actions">
+            <a
+              class="btn btn--ghost btn--sm"
+              href="https://github.com/starsrc/bowl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+            <a class="btn btn--primary btn--sm" href="#sdk">
+              <span>Get started</span>
+              <span class="btn-arrow" aria-hidden="true">
+                <svg class="btn-arrow__svg" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <g class="btn-arrow__glyph">
+                    <path class="btn-arrow__stem" pathLength="1" d="M10.8 7H3.2" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+                    <path class="btn-arrow__head" d="M7.3 3.5L10.8 7L7.3 10.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+                  </g>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <main id="main" tabindex="-1">
+      <!-- @include src/partials/hero.html -->
+      <!-- @include src/partials/showcase.html -->
+      <!-- @include src/partials/capabilities.html -->
+      <!-- @include src/partials/pricing.html -->
+    </main>
+
+    <!-- @include src/partials/footer.html -->
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

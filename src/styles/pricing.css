@@ -1,0 +1,794 @@
+/* Section 4 — Pricing Tiers, Responsive Comparison Table & Waitlist Dialog */
+
+@layer components {
+.pricing-section {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1087px;
+}
+
+.pricing-inner {
+  max-inline-size: 1440px;
+  margin-inline: auto;
+  padding-block: 72px 80px;
+  padding-inline: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.pricing-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.pricing-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pricing-eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.45;
+  color: color-mix(in oklab, var(--color-ink) 60%, transparent);
+}
+
+.pricing-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.875rem, 1.35rem + 1.8vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.136;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.pricing-lead {
+  margin: 0;
+  flex-shrink: 0;
+  inline-size: min(100%, 430px);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  line-height: 1.5625;
+  color: color-mix(in oklab, var(--color-ink) 64%, transparent);
+  text-wrap: pretty;
+}
+
+.pricing-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Badges */
+.pricing-badge {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 4px;
+  padding-inline: 10px;
+  border-radius: var(--radius-sm, 4px);
+  border: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pricing-badge--outline {
+  color: var(--color-ink);
+  background-color: transparent;
+  border-color: color-mix(in oklab, var(--color-ink) 18%, transparent);
+}
+
+.pricing-badge--subtle {
+  color: var(--color-ink);
+  background-color: color-mix(in oklab, var(--color-ink) 8%, transparent);
+  border-color: transparent;
+}
+
+.pricing-badge--accent {
+  color: var(--color-paper);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.pricing-badge-dot {
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 999px;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.pricing-tier-meta {
+  font-family: var(--font-mono);
+  font-size: 0.65625rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.45;
+  color: color-mix(in oklab, var(--color-ink) 56%, transparent);
+  white-space: nowrap;
+}
+
+/* 3-Tier Grid with CSS Subgrid */
+.pricing-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background-color: color-mix(in oklab, var(--color-ink) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-ink) 14%, transparent);
+  border-radius: 16px;
+  overflow: clip;
+}
+
+.pricing-tier {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: auto 1fr auto;
+  grid-template-rows: subgrid;
+  row-gap: 28px;
+  padding: 36px;
+  background-color: var(--color-paper);
+  min-inline-size: 0;
+  scroll-margin-top: calc(var(--header-height, 68px) + 24px);
+}
+
+.pricing-tier--featured {
+  background-color: color-mix(in oklab, var(--color-ink) 2%, var(--color-paper));
+}
+
+.pricing-tier-top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pricing-tier-badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-block-size: 26px;
+}
+
+.pricing-price-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pricing-price-row {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-block-size: 48px;
+}
+
+.pricing-price {
+  font-family: var(--font-sans);
+  font-size: 2.75rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.09;
+  color: var(--color-ink);
+}
+
+.pricing-price--soon {
+  font-size: 2.25rem;
+  letter-spacing: -0.03em;
+  line-height: 1.333;
+}
+
+.pricing-price-unit {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.43;
+  color: color-mix(in oklab, var(--color-ink) 58%, transparent);
+}
+
+.pricing-tier-sub {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.84375rem;
+  line-height: 1.48;
+  color: color-mix(in oklab, var(--color-ink) 62%, transparent);
+  text-wrap: pretty;
+}
+
+.pricing-divider {
+  margin: 0;
+  margin-block-start: auto;
+  border: 0;
+  block-size: 1px;
+  inline-size: 100%;
+  background-color: color-mix(in oklab, var(--color-ink) 10%, transparent);
+}
+
+.pricing-divider--featured {
+  background-color: color-mix(in oklab, var(--color-ink) 12%, transparent);
+}
+
+/* Feature Checklist */
+.pricing-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pricing-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.57;
+  color: color-mix(in oklab, var(--color-ink) 80%, transparent);
+}
+
+.pricing-feature--strong {
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.pricing-check {
+  display: block;
+  flex-shrink: 0;
+  margin-block-start: 4px;
+  color: var(--color-ink);
+}
+
+/* CTA & Footnote */
+.pricing-tier-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-block-start: 12px;
+}
+
+.pricing-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  inline-size: 100%;
+  min-block-size: 42px;
+  padding-block: 10px;
+  padding-inline: 18px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.43;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 212ms ease, border-color 212ms ease, color 212ms ease;
+}
+
+.pricing-btn--primary {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.pricing-btn--primary:hover {
+  background-color: color-mix(in oklab, var(--color-ink) 88%, var(--color-paper));
+  border-color: color-mix(in oklab, var(--color-ink) 88%, var(--color-paper));
+}
+
+.pricing-btn--secondary {
+  background-color: var(--color-paper);
+  border-color: color-mix(in oklab, var(--color-ink) 22%, transparent);
+  color: var(--color-ink);
+}
+
+.pricing-btn--secondary:hover {
+  background-color: color-mix(in oklab, var(--color-ink) 4%, var(--color-paper));
+  border-color: color-mix(in oklab, var(--color-ink) 38%, transparent);
+}
+
+.pricing-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.pricing-footnote {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  color: color-mix(in oklab, var(--color-ink) 56%, transparent);
+}
+
+/* Comparison Card + Responsive Semantic Table */
+.pricing-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-block: 28px;
+  padding-inline: 36px;
+  background-color: color-mix(in oklab, var(--color-ink) 2%, var(--color-paper));
+  border: 1px solid color-mix(in oklab, var(--color-ink) 12%, transparent);
+  border-radius: 16px;
+}
+
+.pricing-compare-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pricing-table-wrap {
+  container-type: inline-size;
+  container-name: pricing-compare;
+  inline-size: 100%;
+}
+
+.pricing-table-wrap:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm, 4px);
+}
+
+.pricing-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.pricing-table tbody tr {
+  border-block-start: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
+}
+
+.pricing-table-feature,
+.pricing-table-cell {
+  padding-block: 16px;
+  vertical-align: middle;
+}
+
+.pricing-table tbody tr:last-child .pricing-table-feature,
+.pricing-table tbody tr:last-child .pricing-table-cell {
+  padding-block-end: 0;
+}
+
+.pricing-table-feature {
+  padding-inline-end: 24px;
+  font-weight: 400;
+  text-align: start;
+}
+
+.pricing-table-title {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.43;
+  color: var(--color-ink);
+}
+
+.pricing-table-desc {
+  display: block;
+  margin-block-start: 2px;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.38;
+  color: color-mix(in oklab, var(--color-ink) 60%, transparent);
+}
+
+.pricing-table-cell {
+  inline-size: 180px;
+}
+
+.pricing-cell-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  color: color-mix(in oklab, var(--color-ink) 54%, transparent);
+}
+
+.pricing-cell-value {
+  display: block;
+  margin-block-start: 2px;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.38;
+  color: var(--color-ink);
+}
+
+.pricing-cell-value--strong {
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.pricing-cell-value--muted {
+  color: color-mix(in oklab, var(--color-ink) 64%, transparent);
+}
+
+.pricing-cell-value--faint {
+  color: color-mix(in oklab, var(--color-ink) 56%, transparent);
+}
+
+/* Container Query: Responsive Comparison Table (< 600px) */
+@container pricing-compare (width < 600px) {
+  .pricing-table,
+  .pricing-table tbody {
+    display: block;
+    inline-size: 100%;
+  }
+
+  .pricing-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 10px;
+    padding-block: 16px;
+  }
+
+  .pricing-table tbody tr:last-child {
+    padding-block-end: 0;
+  }
+
+  .pricing-table-feature {
+    grid-column: 1 / -1;
+    padding: 0;
+  }
+
+  .pricing-table-cell {
+    display: block;
+    inline-size: auto;
+    padding: 0;
+  }
+}
+
+@container pricing-compare (width < 380px) {
+  .pricing-table tbody tr {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+/* Native Waitlist <dialog> Modal */
+.waitlist-dialog {
+  padding: 0;
+  margin: auto;
+  inline-size: min(calc(100% - 32px), 440px);
+  max-inline-size: 440px;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  border: 1px solid color-mix(in oklab, var(--color-ink) 16%, transparent);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px color-mix(in oklab, var(--color-ink) 18%, transparent);
+}
+
+.waitlist-dialog::backdrop {
+  background-color: color-mix(in oklab, var(--color-ink) 42%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .waitlist-dialog {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+    transition: opacity 235ms ease, transform 235ms ease, overlay 235ms ease, display 235ms ease;
+    transition-behavior: allow-discrete;
+  }
+
+  .waitlist-dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    .waitlist-dialog[open] {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+
+  .waitlist-dialog::backdrop {
+    opacity: 0;
+    transition: opacity 235ms ease, overlay 235ms ease, display 235ms ease;
+    transition-behavior: allow-discrete;
+  }
+
+  .waitlist-dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .waitlist-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+.waitlist-dialog-inner {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.waitlist-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.waitlist-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 32px;
+  min-block-size: 32px;
+  padding: 0;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid color-mix(in oklab, var(--color-ink) 14%, transparent);
+  background-color: transparent;
+  color: color-mix(in oklab, var(--color-ink) 72%, transparent);
+  cursor: pointer;
+  transition: background-color 176ms ease, color 176ms ease, border-color 176ms ease;
+}
+
+.waitlist-close:hover {
+  background-color: color-mix(in oklab, var(--color-ink) 6%, transparent);
+  border-color: color-mix(in oklab, var(--color-ink) 28%, transparent);
+  color: var(--color-ink);
+}
+
+.waitlist-close:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.waitlist-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+
+.waitlist-desc {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: color-mix(in oklab, var(--color-ink) 64%, transparent);
+}
+
+.waitlist-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-block-start: 4px;
+}
+
+.waitlist-form[hidden],
+.waitlist-success[hidden],
+.waitlist-error[hidden] {
+  display: none;
+}
+
+.waitlist-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.waitlist-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--color-ink) 72%, transparent);
+}
+
+.waitlist-input {
+  inline-size: 100%;
+  min-block-size: 42px;
+  padding-block: 10px;
+  padding-inline: 12px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid color-mix(in oklab, var(--color-ink) 22%, transparent);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.43;
+  transition: border-color 176ms ease;
+}
+
+.waitlist-input::placeholder {
+  color: color-mix(in oklab, var(--color-ink) 44%, transparent);
+}
+
+.waitlist-input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+  border-color: var(--color-accent);
+}
+
+.waitlist-input[aria-invalid="true"] {
+  border-color: #9E2A2B;
+}
+
+.waitlist-error {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.78125rem;
+  line-height: 1.4;
+  color: #9E2A2B;
+}
+
+.waitlist-footnote {
+  text-align: center;
+}
+
+.waitlist-success {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--radius-md, 8px);
+  background-color: var(--color-accent-surface-soft, #F0F3EE);
+  border: 1px solid var(--color-accent-border, #B2C1B3);
+}
+
+.waitlist-success-badge {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+}
+
+.waitlist-success-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.waitlist-success-detail {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.84375rem;
+  line-height: 1.48;
+  color: color-mix(in oklab, var(--color-ink) 72%, transparent);
+  overflow-wrap: anywhere;
+}
+
+/* Coarse Pointer Touch Targets */
+@media (pointer: coarse) {
+  .pricing-btn,
+  .waitlist-close,
+  .waitlist-input {
+    min-block-size: 44px;
+  }
+
+  .waitlist-close {
+    min-inline-size: 44px;
+  }
+}
+
+/* Forced Colors Mode */
+@media (forced-colors: active) {
+  .pricing-tier,
+  .pricing-compare,
+  .pricing-badge,
+  .pricing-btn,
+  .waitlist-dialog {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* Responsive: Tablet (<= 1024px) */
+@media (max-width: 1024px) {
+  .pricing-inner {
+    padding-block: 56px 64px;
+    padding-inline: 32px;
+    gap: 32px;
+  }
+
+  .pricing-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .pricing-lead {
+    inline-size: min(100%, 600px);
+  }
+
+  .pricing-tiers {
+    grid-template-columns: 1fr;
+  }
+
+  .pricing-tier {
+    grid-row: auto;
+    grid-template-rows: auto 1fr auto;
+    padding: 28px;
+  }
+
+  .pricing-compare {
+    padding-block: 24px;
+    padding-inline: 28px;
+  }
+
+  .pricing-table-cell {
+    inline-size: 140px;
+  }
+}
+
+/* Responsive: Mobile (<= 768px) */
+@media (max-width: 768px) {
+  .pricing-inner {
+    padding-block: 48px 56px;
+    padding-inline: 20px;
+    gap: 28px;
+  }
+
+  .pricing-tier {
+    padding: 24px;
+    row-gap: 24px;
+  }
+
+  .pricing-price {
+    font-size: 2.25rem;
+  }
+
+  .pricing-price--soon {
+    font-size: 1.875rem;
+  }
+
+  .pricing-compare {
+    padding: 20px;
+  }
+
+  .waitlist-dialog-inner {
+    padding: 22px;
+  }
+}
+}
