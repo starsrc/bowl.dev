@@ -1,0 +1,56 @@
+/* First-load 2D GSAP organic ribbon intro.
+   GSAP is the sole animation driver — zero fighting CSS transitions. */
+
+.intro-atmosphere {
+  position: absolute;
+  inset: -18%;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 46% 42% at 72% 32%, color-mix(in oklab, #3C7B47 34%, transparent) 0%, transparent 70%),
+    radial-gradient(ellipse 38% 52% at 28% 56%, color-mix(in oklab, #2E6438 30%, transparent) 0%, transparent 68%),
+    radial-gradient(ellipse 76% 72% at 50% 50%, transparent 50%, color-mix(in oklab, #0B140E 46%, transparent) 100%);
+  will-change: transform, opacity;
+}
+
+.intro-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.18' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+html.is-intro-active .hero__ribbon {
+  will-change: transform;
+}
+
+/* Individual CSS translate composes independently on top of .checkpoint-label's
+   percentage transform: translate(-50%, -100%) / translateX(-50%). */
+html.is-intro-active .checkpoint-label {
+  translate: 0 var(--intro-ty, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #intro-overlay {
+    display: none !important;
+  }
+
+  html.is-intro-active .hero__visual,
+  html.is-intro-active .hero__ribbon,
+  html.is-intro-active .site-header,
+  html.is-intro-active .hero__pill-row,
+  html.is-intro-active .hero__title,
+  html.is-intro-active .hero__subtitle,
+  html.is-intro-active .hero__actions,
+  html.is-intro-active .checkpoint-label,
+  html.is-intro-active .hero__motion-toggle {
+    opacity: 1 !important;
+    translate: 0 0 !important;
+    pointer-events: auto !important;
+  }
+}

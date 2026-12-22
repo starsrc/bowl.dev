@@ -1,0 +1,1656 @@
+/* Section 3 — Capabilities 6-Card Bento Grid */
+
+@layer components {
+.capabilities-section {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1184px;
+}
+
+.capabilities-inner {
+  max-inline-size: 1440px;
+  margin-inline: auto;
+  padding-block: 72px;
+  padding-inline: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.capabilities-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.capabilities-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.capabilities-eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.45;
+  color: var(--color-accent);
+}
+
+.capabilities-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.875rem, 1.35rem + 1.8vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.136;
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.capabilities-lead {
+  margin: 0;
+  flex-shrink: 0;
+  inline-size: min(100%, 440px);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  line-height: 1.5625;
+  color: color-mix(in oklab, var(--color-ink) 64%, transparent);
+  text-wrap: pretty;
+}
+
+/* Bento Grid Container (2 + 3 + 1 on desktop) */
+.cap-bento {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  background-color: color-mix(in oklab, var(--color-ink) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-ink) 14%, transparent);
+  border-radius: 16px;
+  overflow: clip;
+}
+
+.cap-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  min-inline-size: 0;
+  padding: 32px;
+  background-color: var(--color-paper);
+  transition: background-color 212ms ease;
+}
+
+.cap-card--execution,
+.cap-card--network {
+  grid-column: span 3;
+  min-block-size: 332px;
+}
+
+.cap-card--volumes,
+.cap-card--tasks,
+.cap-card--secrets {
+  grid-column: span 2;
+  min-block-size: 336px;
+}
+
+.cap-card--lifecycle {
+  grid-column: span 6;
+  min-block-size: 248px;
+}
+
+.cap-card:hover,
+.cap-card:focus-within {
+  background-color: color-mix(in oklab, var(--color-ink) 1.5%, var(--color-paper));
+}
+
+.cap-card:has(.cap-link:focus-visible) {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+.cap-visual {
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+
+/* Shared Card Footer */
+.cap-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  inline-size: 100%;
+}
+
+.cap-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-inline-size: 0;
+}
+
+.cap-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.333;
+  color: var(--color-ink);
+}
+
+.cap-desc {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.84375rem;
+  font-weight: 400;
+  line-height: 1.48;
+  color: color-mix(in oklab, var(--color-ink) 62%, transparent);
+  transition: color 212ms ease;
+}
+
+.cap-card:hover .cap-desc,
+.cap-card:focus-within .cap-desc {
+  color: color-mix(in oklab, var(--color-ink) 68%, transparent);
+}
+
+.cap-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  min-block-size: 24px;
+  font-family: var(--font-mono);
+  font-size: 0.65625rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+  color: var(--color-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 212ms ease, transform 212ms ease, color 212ms ease;
+}
+
+.cap-link--compact {
+  font-size: 0.625rem;
+}
+
+.cap-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.cap-link:focus-visible {
+  outline: none;
+}
+
+.cap-card:hover .cap-link,
+.cap-card:focus-within .cap-link {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.cap-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Card 1: Execution Terminal */
+.cap-visual--execution {
+  display: flex;
+  flex-direction: column;
+}
+
+.cap-terminal {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 192px;
+  inline-size: 100%;
+  background-color: var(--color-paper);
+  border: 1px solid color-mix(in oklab, var(--color-ink) 16%, transparent);
+  border-radius: 6px;
+  overflow: clip;
+  transition: border-color 212ms ease, box-shadow 212ms ease;
+}
+
+.cap-terminal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 38px;
+  border-block-end: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
+  transition: border-color 212ms ease;
+}
+
+.cap-terminal-title {
+  font-family: var(--font-mono);
+  font-size: 0.71875rem;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  color: color-mix(in oklab, var(--color-ink) 56%, transparent);
+  transition: color 212ms ease;
+}
+
+.cap-terminal-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  padding-inline: 24px;
+  padding-block: 16px;
+  min-inline-size: 0;
+  overflow-x: auto;
+}
+
+.cap-terminal-prompt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-inline-size: 0;
+}
+
+.cap-terminal-chevron {
+  display: block;
+  flex-shrink: 0;
+}
+
+.cap-terminal-chevron path {
+  transition: stroke 212ms ease;
+}
+
+.cap-terminal-cmd {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  line-height: 1.47;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.cap-terminal-cursor {
+  flex-shrink: 0;
+  inline-size: 7px;
+  block-size: 18px;
+  border-radius: 1px;
+  background-color: var(--color-accent);
+  animation: cap-cursor-blink 1.35s steps(1, end) infinite;
+}
+
+.cap-terminal-output {
+  position: absolute;
+  inset-inline: 24px;
+  inset-block-start: calc(50% + 22px);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  pointer-events: none;
+}
+
+.cap-terminal-out-line {
+  display: block;
+  block-size: 2px;
+  border-radius: 1px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform 282ms cubic-bezier(0.22, 1, 0.36, 1), opacity 212ms ease;
+}
+
+.cap-terminal-out-line--1 {
+  inline-size: 56%;
+  background-color: color-mix(in oklab, var(--color-ink) 20%, transparent);
+}
+
+.cap-terminal-out-line--2 {
+  inline-size: 36%;
+  background-color: color-mix(in oklab, var(--color-accent) 42%, transparent);
+}
+
+.cap-card--execution:hover .cap-terminal,
+.cap-card--execution:focus-within .cap-terminal {
+  border-color: var(--color-ink);
+  box-shadow: 0 2px 10px color-mix(in oklab, var(--color-ink) 6%, transparent);
+}
+
+.cap-card--execution:hover .cap-terminal-bar,
+.cap-card--execution:focus-within .cap-terminal-bar {
+  border-block-end-color: color-mix(in oklab, var(--color-ink) 20%, transparent);
+}
+
+.cap-card--execution:hover .cap-terminal-title,
+.cap-card--execution:focus-within .cap-terminal-title {
+  color: var(--color-ink);
+}
+
+.cap-card--execution:hover .cap-terminal-chevron path,
+.cap-card--execution:focus-within .cap-terminal-chevron path {
+  stroke: var(--color-accent);
+}
+
+.cap-card--execution:hover .cap-terminal-cursor,
+.cap-card--execution:focus-within .cap-terminal-cursor {
+  animation: cap-cursor-blink 0.76s steps(1, end) infinite;
+}
+
+.cap-card--execution:hover .cap-terminal-out-line--1,
+.cap-card--execution:focus-within .cap-terminal-out-line--1 {
+  opacity: 1;
+  transform: scaleX(1);
+  transition: transform 494ms cubic-bezier(0.22, 1, 0.36, 1) 71ms, opacity 235ms ease 71ms;
+}
+
+.cap-card--execution:hover .cap-terminal-out-line--2,
+.cap-card--execution:focus-within .cap-terminal-out-line--2 {
+  opacity: 1;
+  transform: scaleX(1);
+  transition: transform 447ms cubic-bezier(0.22, 1, 0.36, 1) 259ms, opacity 235ms ease 259ms;
+}
+
+/* Card 2: Network Ingress & Egress */
+.cap-visual--network {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  min-block-size: 192px;
+}
+
+.cap-net-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.cap-net-port {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  inline-size: 80px;
+  min-block-size: 42px;
+  border-radius: var(--radius-sm, 4px);
+  border: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.33;
+  transition: border-color 212ms ease, box-shadow 212ms ease;
+}
+
+.cap-net-wire {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: 24px;
+  block-size: 1px;
+  transition: background-color 235ms ease;
+}
+
+.cap-net-row--active .cap-net-wire::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 235ms ease;
+}
+
+.cap-net-url {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 42px;
+  gap: 10px;
+  padding-inline: 16px;
+  padding-block: 8px;
+  border-radius: var(--radius-sm, 4px);
+  border: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.33;
+  transition: border-color 235ms ease, box-shadow 235ms ease, color 235ms ease;
+}
+
+.cap-net-trace {
+  position: absolute;
+  inset: -0.5px;
+  inline-size: calc(100% + 1px);
+  block-size: calc(100% + 1px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cap-net-trace-rect {
+  stroke: var(--color-accent);
+  stroke-width: 1.25;
+  stroke-dasharray: 102;
+  stroke-dashoffset: 102;
+  opacity: 0;
+  transition: stroke-dashoffset 282ms ease, opacity 188ms ease;
+}
+
+.cap-net-url-text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.cap-net-dot {
+  flex-shrink: 0;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 999px;
+  transition: background-color 235ms ease, box-shadow 235ms ease;
+}
+
+.cap-net-row--active .cap-net-port,
+.cap-net-row--active .cap-net-url {
+  background-color: var(--color-accent-surface-soft, #F0F3EE);
+  border-color: var(--color-accent-border-strong, #9CAF9E);
+}
+
+.cap-net-row--active .cap-net-port {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.cap-net-row--active .cap-net-wire {
+  background-color: var(--color-accent-border-strong, #9CAF9E);
+}
+
+.cap-net-row--active .cap-net-url {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.cap-net-row--active .cap-net-dot {
+  background-color: var(--color-accent);
+}
+
+.cap-net-row--muted .cap-net-port,
+.cap-net-row--muted .cap-net-url {
+  background-color: var(--color-paper);
+  border-color: color-mix(in oklab, var(--color-ink) 12%, transparent);
+}
+
+.cap-net-row--muted .cap-net-port {
+  color: color-mix(in oklab, var(--color-ink) 56%, transparent);
+}
+
+.cap-net-row--muted .cap-net-wire {
+  background-color: color-mix(in oklab, var(--color-ink) 12%, transparent);
+}
+
+.cap-net-row--muted .cap-net-url {
+  color: color-mix(in oklab, var(--color-ink) 60%, transparent);
+}
+
+.cap-net-row--muted .cap-net-dot {
+  background-color: color-mix(in oklab, var(--color-ink) 28%, transparent);
+}
+
+.cap-card--network:hover .cap-net-row--active .cap-net-port,
+.cap-card--network:focus-within .cap-net-row--active .cap-net-port {
+  border-color: var(--color-accent);
+  box-shadow: 0 1px 6px color-mix(in oklab, var(--color-accent) 12%, transparent);
+}
+
+.cap-card--network:hover .cap-net-row--active .cap-net-url,
+.cap-card--network:focus-within .cap-net-row--active .cap-net-url {
+  box-shadow: 0 1px 8px color-mix(in oklab, var(--color-accent) 12%, transparent);
+}
+
+.cap-card--network:hover .cap-net-row--active .cap-net-wire::after,
+.cap-card--network:focus-within .cap-net-row--active .cap-net-wire::after {
+  transform: scaleX(1);
+  transition: transform 259ms cubic-bezier(0.22, 1, 0.36, 1) 47ms;
+}
+
+.cap-card--network:hover .cap-net-trace-rect,
+.cap-card--network:focus-within .cap-net-trace-rect {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 565ms cubic-bezier(0.22, 1, 0.36, 1) 212ms, opacity 141ms ease 212ms;
+}
+
+.cap-card--network:hover .cap-net-row--active .cap-net-dot,
+.cap-card--network:focus-within .cap-net-row--active .cap-net-dot {
+  animation: cap-dot-halo 1.65s ease-out 235ms infinite;
+}
+
+.cap-card--network:hover .cap-net-row--muted .cap-net-port,
+.cap-card--network:focus-within .cap-net-row--muted .cap-net-port,
+.cap-card--network:hover .cap-net-row--muted .cap-net-url,
+.cap-card--network:focus-within .cap-net-row--muted .cap-net-url {
+  border-color: color-mix(in oklab, var(--color-accent) 32%, transparent);
+  color: color-mix(in oklab, var(--color-ink) 78%, transparent);
+  transition-delay: 188ms;
+}
+
+.cap-card--network:hover .cap-net-row--muted .cap-net-wire,
+.cap-card--network:focus-within .cap-net-row--muted .cap-net-wire {
+  background-color: color-mix(in oklab, var(--color-accent) 42%, transparent);
+  transition-delay: 188ms;
+}
+
+.cap-card--network:hover .cap-net-row--muted .cap-net-dot,
+.cap-card--network:focus-within .cap-net-row--muted .cap-net-dot {
+  background-color: color-mix(in oklab, var(--color-accent) 62%, transparent);
+  transition-delay: 235ms;
+}
+
+.cap-card--network:hover .cap-net-egress-row--allow .cap-net-egress-action,
+.cap-card--network:focus-within .cap-net-egress-row--allow .cap-net-egress-action {
+  color: var(--color-accent);
+  transition: color 259ms ease 235ms;
+}
+
+.cap-card--network:hover .cap-net-egress-value--allow,
+.cap-card--network:focus-within .cap-net-egress-value--allow {
+  color: var(--color-ink);
+  transition: color 259ms ease 235ms;
+}
+
+.cap-net-egress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-block-start: 14px;
+  border-block-start: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
+}
+
+.cap-net-egress-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+  font-family: var(--font-mono);
+  font-size: 0.71875rem;
+  line-height: 1.4;
+}
+
+.cap-net-egress-heading {
+  flex-shrink: 0;
+  inline-size: 92px;
+  font-size: 0.65625rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: color-mix(in oklab, var(--color-ink) 56%, transparent);
+}
+
+.cap-net-egress-action {
+  flex-shrink: 0;
+  inline-size: 68px;
+  color: color-mix(in oklab, var(--color-ink) 60%, transparent);
+}
+
+.cap-net-egress-value {
+  min-inline-size: 0;
+  color: color-mix(in oklab, var(--color-ink) 60%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.cap-net-egress-value--allow {
+  color: color-mix(in oklab, var(--color-ink) 78%, transparent);
+}
+
+/* Card 3: Versioned Volumes Tree */
+.cap-visual--volumes {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-block-size: 196px;
+}
+
+.cap-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--font-mono);
+}
+
+.cap-tree-root {
+  font-size: 0.6875rem;
+  line-height: 1.45;
+  color: color-mix(in oklab, var(--color-ink) 56%, transparent);
+}
+
+.cap-tree-branch {
+  display: flex;
+  flex-direction: column;
+  border-inline-start: 1px solid color-mix(in oklab, var(--color-ink) 12%, transparent);
+  padding-inline-start: 16px;
+  transition: border-color 212ms ease;
+}
+
+.cap-tree-branch--l1 {
+  margin-inline-start: 4px;
+  gap: 8px;
+}
+
+.cap-tree-branch--l2 {
+  gap: 7px;
+}
+
+.cap-tree-dir {
+  font-size: 0.78125rem;
+  line-height: 1.44;
+  color: color-mix(in oklab, var(--color-ink) 62%, transparent);
+}
+
+.cap-tree-file {
+  font-size: 0.78125rem;
+  line-height: 1.44;
+  color: color-mix(in oklab, var(--color-ink) 76%, transparent);
+}
+
+.cap-tree-file--active {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.cap-tree-file-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.cap-tree-dot {
+  flex-shrink: 0;
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+}
+
+.cap-tree-commit {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--color-accent);
+  transition: font-weight 212ms ease;
+}
+
+.cap-tree-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block-start: 10px;
+  border-block-start: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent);
+}
+
+.cap-tree-ref {
+  font-size: 0.71875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: color-mix(in oklab, var(--color-ink) 56%, transparent);
+  transition: color 212ms ease;
+}
+
+.cap-card--volumes:hover .cap-tree-branch,
+.cap-card--volumes:focus-within .cap-tree-branch {
+  border-inline-start-color: color-mix(in oklab, var(--color-ink) 22%, transparent);
+}
+
+.cap-card--volumes:hover .cap-tree-branch--l2,
+.cap-card--volumes:focus-within .cap-tree-branch--l2 {
+  border-inline-start-color: color-mix(in oklab, var(--color-accent) 52%, transparent);
+}
+
+.cap-card--volumes:hover .cap-tree-dot,
+.cap-card--volumes:focus-within .cap-tree-dot {
+  animation: cap-vol-dot 447ms cubic-bezier(0.34, 1.56, 0.64, 1) 94ms both;
+}
+
+.cap-card--volumes:hover .cap-tree-commit,
+.cap-card--volumes:focus-within .cap-tree-commit {
+  animation: cap-vol-commit 447ms cubic-bezier(0.22, 1, 0.36, 1) 141ms both;
+}
+
+.cap-card--volumes:hover .cap-tree-file--plot,
+.cap-card--volumes:focus-within .cap-tree-file--plot {
+  animation: cap-vol-file 447ms cubic-bezier(0.22, 1, 0.36, 1) 282ms both;
+}
+
+.cap-card--volumes:hover .cap-tree-ref,
+.cap-card--volumes:focus-within .cap-tree-ref {
+  color: var(--color-accent);
+  transition: color 259ms ease 306ms;
+}
+
+/* Card 4: Tasks & Audit Sparkline SVG */
+.cap-visual--tasks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 196px;
+}
+
+.cap-sparkline {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 168px;
+}
+
+.cap-spark-grid {
+  stroke: #ECECED;
+  transition: stroke 212ms ease;
+}
+
+.cap-spark-base {
+  stroke: #DCDDE0;
+  transition: stroke 212ms ease;
+}
+
+.cap-spark-area {
+  fill: #F4F4F5;
+  transition: fill 212ms ease;
+}
+
+.cap-spark-line {
+  stroke: var(--color-ink);
+  stroke-width: 1.6;
+  transition: stroke 212ms ease, stroke-width 212ms ease;
+}
+
+.cap-spark-marker {
+  stroke: #CFCFD4;
+  transition: stroke 212ms ease;
+}
+
+.cap-spark-ring {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cap-spark-dot {
+  fill: var(--color-ink);
+  stroke: var(--color-paper);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill 235ms ease, stroke-width 235ms ease;
+}
+
+.cap-spark-p95 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  fill: #52555C;
+  transition: fill 212ms ease;
+}
+
+.cap-spark-axis {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  fill: #6E7178;
+  transition: fill 212ms ease;
+}
+
+.cap-card--tasks:hover .cap-spark-grid,
+.cap-card--tasks:focus-within .cap-spark-grid {
+  stroke: #DCDDE0;
+}
+
+.cap-card--tasks:hover .cap-spark-base,
+.cap-card--tasks:focus-within .cap-spark-base {
+  stroke: var(--color-ink);
+}
+
+.cap-card--tasks:hover .cap-spark-area,
+.cap-card--tasks:focus-within .cap-spark-area {
+  fill: color-mix(in oklab, var(--color-accent) 9%, transparent);
+  animation: cap-fade-in 447ms ease 306ms both;
+}
+
+.cap-card--tasks:hover .cap-spark-line,
+.cap-card--tasks:focus-within .cap-spark-line {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-dasharray: 102;
+  animation: cap-draw-path 776ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cap-card--tasks:hover .cap-spark-marker,
+.cap-card--tasks:focus-within .cap-spark-marker {
+  stroke: color-mix(in oklab, var(--color-accent) 55%, transparent);
+  animation: cap-fade-in 282ms ease 541ms both;
+}
+
+.cap-card--tasks:hover .cap-spark-dot,
+.cap-card--tasks:focus-within .cap-spark-dot {
+  fill: var(--color-accent);
+  stroke-width: 1.8;
+  animation: cap-dot-pop 400ms cubic-bezier(0.34, 1.56, 0.64, 1) 565ms both;
+}
+
+.cap-card--tasks:hover .cap-spark-ring,
+.cap-card--tasks:focus-within .cap-spark-ring {
+  animation: cap-svg-ripple 1.76s ease-out 659ms infinite;
+}
+
+.cap-card--tasks:hover .cap-spark-p95,
+.cap-card--tasks:focus-within .cap-spark-p95 {
+  fill: var(--color-ink);
+  animation: cap-fade-in 306ms ease 612ms both;
+}
+
+.cap-card--tasks:hover .cap-spark-axis,
+.cap-card--tasks:focus-within .cap-spark-axis {
+  fill: var(--color-ink);
+}
+
+/* Card 5: Secrets Vault */
+.cap-visual--secrets {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 196px;
+}
+
+.cap-vault-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  inline-size: 100%;
+  padding-block: 14px;
+  padding-inline: 18px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-family: var(--font-mono);
+  transition: border-color 212ms ease, box-shadow 212ms ease;
+}
+
+.cap-vault-sandbox {
+  background-color: var(--color-paper);
+  border-color: color-mix(in oklab, var(--color-ink) 14%, transparent);
+}
+
+.cap-vault-proxy {
+  background-color: var(--color-accent-surface-soft, #F0F3EE);
+  border-color: var(--color-accent-border, #B2C1B3);
+}
+
+.cap-vault-arrow-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 24px;
+}
+
+.cap-vault-arrow {
+  display: block;
+}
+
+.cap-vault-arrow line,
+.cap-vault-arrow path {
+  stroke: #9A9DA3;
+  transition: stroke 212ms ease;
+}
+
+.cap-vault-label {
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  color: color-mix(in oklab, var(--color-ink) 56%, transparent);
+}
+
+.cap-vault-label--accent {
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.cap-vault-method {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.cap-vault-header {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: color-mix(in oklab, var(--color-ink) 66%, transparent);
+  overflow-wrap: anywhere;
+  transition: color 212ms ease;
+}
+
+.cap-vault-var {
+  transition: color 235ms ease;
+}
+
+.cap-vault-secret {
+  color: color-mix(in oklab, var(--color-ink) 62%, transparent);
+}
+
+.cap-vault-token {
+  display: inline-block;
+  vertical-align: bottom;
+  transition: color 235ms ease;
+}
+
+.cap-card--secrets:hover .cap-vault-sandbox,
+.cap-card--secrets:focus-within .cap-vault-sandbox {
+  border-color: color-mix(in oklab, var(--color-ink) 26%, transparent);
+}
+
+.cap-card--secrets:hover .cap-vault-var,
+.cap-card--secrets:focus-within .cap-vault-var {
+  color: var(--color-ink);
+}
+
+.cap-card--secrets:hover .cap-vault-proxy,
+.cap-card--secrets:focus-within .cap-vault-proxy {
+  border-color: var(--color-accent);
+  box-shadow: 0 2px 10px color-mix(in oklab, var(--color-accent) 14%, transparent);
+  transition: border-color 282ms ease 212ms, box-shadow 306ms ease 212ms;
+}
+
+.cap-card--secrets:hover .cap-vault-secret,
+.cap-card--secrets:focus-within .cap-vault-secret {
+  color: var(--color-ink);
+}
+
+.cap-card--secrets:hover .cap-vault-token,
+.cap-card--secrets:focus-within .cap-vault-token {
+  color: var(--color-accent);
+  animation: cap-secret-reveal 471ms cubic-bezier(0.22, 1, 0.36, 1) 306ms both;
+}
+
+.cap-card--secrets:hover .cap-vault-arrow-stem,
+.cap-card--secrets:focus-within .cap-vault-arrow-stem {
+  stroke: var(--color-accent);
+  stroke-dasharray: 102;
+  animation: cap-draw-path 353ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cap-card--secrets:hover .cap-vault-arrow-head,
+.cap-card--secrets:focus-within .cap-vault-arrow-head {
+  stroke: var(--color-accent);
+  stroke-dasharray: 102;
+  animation: cap-draw-path 212ms ease-out 259ms both;
+}
+
+/* Card 6: Lifecycle Timeline SVG */
+.cap-visual--lifecycle {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.cap-lifecycle-scroll {
+  inline-size: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.cap-lifecycle-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  min-block-size: 108px;
+}
+
+.cap-lc-line-solid,
+.cap-lc-line-strong {
+  stroke: #B8BAC0;
+  stroke-width: 1.2;
+  transition: stroke 259ms ease;
+}
+
+.cap-lc-line-dash {
+  stroke: #C6C8CE;
+  stroke-width: 1.2;
+  transition: stroke 259ms ease;
+}
+
+.cap-lc-progress {
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+  stroke-dasharray: 102;
+  stroke-dashoffset: 102;
+  opacity: 0;
+  transition: stroke-dashoffset 306ms ease, opacity 212ms ease;
+}
+
+.cap-lc-progress-dash {
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+  opacity: 0;
+  transition: opacity 259ms ease;
+}
+
+.cap-lc-fork {
+  stroke-dasharray: 102;
+  stroke-dashoffset: 102;
+  opacity: 0;
+  transition: stroke-dashoffset 376ms cubic-bezier(0.4, 0, 0.2, 1), opacity 259ms ease, stroke 235ms ease;
+}
+
+.cap-lc-fork-outer {
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+}
+
+.cap-lc-fork-inner {
+  stroke: color-mix(in oklab, var(--color-accent) 72%, transparent);
+  stroke-width: 1.35;
+}
+
+.cap-lc-fork-dot {
+  fill: var(--color-accent);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  transition: transform 235ms ease, opacity 212ms ease;
+}
+
+.cap-lc-boot-outer {
+  fill: var(--color-paper);
+  stroke: #6E7178;
+  stroke-width: 1.5;
+  transition: fill 235ms ease, stroke 235ms ease;
+}
+
+.cap-lc-boot-inner {
+  fill: var(--color-ink);
+  transition: fill 235ms ease;
+}
+
+.cap-lc-node {
+  fill: var(--color-paper);
+  stroke: #85888E;
+  stroke-width: 1.4;
+  transition: stroke 259ms ease, stroke-width 259ms ease;
+}
+
+.cap-lc-checkpoint {
+  fill: var(--color-ink);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill 259ms ease, transform 282ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cap-lc-checkpoint-ring {
+  stroke: var(--color-accent);
+  stroke-width: 1.4;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1);
+}
+
+.cap-lc-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  fill: #6E7178;
+  transition: fill 235ms ease;
+}
+
+.cap-lc-label--cp {
+  font-weight: 600;
+  fill: var(--color-ink);
+}
+
+.cap-lc-sub {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  fill: #7D8087;
+  transition: fill 235ms ease;
+}
+
+.cap-lc-sub--cp {
+  fill: #6E7178;
+}
+
+.cap-lc-fork-label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: var(--color-accent);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 235ms ease, transform 259ms ease;
+}
+
+.cap-card--lifecycle:hover .cap-lc-progress--1,
+.cap-card--lifecycle:focus-within .cap-lc-progress--1 {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 259ms cubic-bezier(0.22, 1, 0.36, 1) 0ms, opacity 118ms ease 0ms;
+}
+
+.cap-card--lifecycle:hover .cap-lc-progress-dash,
+.cap-card--lifecycle:focus-within .cap-lc-progress-dash {
+  opacity: 1;
+  transition: opacity 259ms ease 165ms;
+}
+
+.cap-card--lifecycle:hover .cap-lc-progress--2,
+.cap-card--lifecycle:focus-within .cap-lc-progress--2 {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 259ms cubic-bezier(0.22, 1, 0.36, 1) 235ms, opacity 118ms ease 235ms;
+}
+
+.cap-card--lifecycle:hover .cap-lc-fork--1,
+.cap-card--lifecycle:focus-within .cap-lc-fork--1 {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 612ms cubic-bezier(0.22, 1, 0.36, 1) 353ms, opacity 141ms ease 353ms;
+}
+
+.cap-card--lifecycle:hover .cap-lc-fork--2,
+.cap-card--lifecycle:focus-within .cap-lc-fork--2 {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 565ms cubic-bezier(0.22, 1, 0.36, 1) 412ms, opacity 141ms ease 412ms;
+}
+
+.cap-card--lifecycle:hover .cap-lc-fork--3,
+.cap-card--lifecycle:focus-within .cap-lc-fork--3 {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 565ms cubic-bezier(0.22, 1, 0.36, 1) 459ms, opacity 141ms ease 459ms;
+}
+
+.cap-card--lifecycle:hover .cap-lc-fork--4,
+.cap-card--lifecycle:focus-within .cap-lc-fork--4 {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 612ms cubic-bezier(0.22, 1, 0.36, 1) 506ms, opacity 141ms ease 506ms;
+}
+
+.cap-card--lifecycle:hover .cap-lc-fork-dot--1,
+.cap-card--lifecycle:focus-within .cap-lc-fork-dot--1 {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 282ms cubic-bezier(0.34, 1.56, 0.64, 1) 824ms, opacity 188ms ease 824ms;
+}
+
+.cap-card--lifecycle:hover .cap-lc-fork-dot--2,
+.cap-card--lifecycle:focus-within .cap-lc-fork-dot--2 {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 282ms cubic-bezier(0.34, 1.56, 0.64, 1) 859ms, opacity 188ms ease 859ms;
+}
+
+.cap-card--lifecycle:hover .cap-lc-fork-dot--3,
+.cap-card--lifecycle:focus-within .cap-lc-fork-dot--3 {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 282ms cubic-bezier(0.34, 1.56, 0.64, 1) 894ms, opacity 188ms ease 894ms;
+}
+
+.cap-card--lifecycle:hover .cap-lc-fork-dot--4,
+.cap-card--lifecycle:focus-within .cap-lc-fork-dot--4 {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 282ms cubic-bezier(0.34, 1.56, 0.64, 1) 929ms, opacity 188ms ease 929ms;
+}
+
+.cap-card--lifecycle:hover .cap-lc-boot-outer,
+.cap-card--lifecycle:focus-within .cap-lc-boot-outer {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+}
+
+.cap-card--lifecycle:hover .cap-lc-boot-inner,
+.cap-card--lifecycle:focus-within .cap-lc-boot-inner {
+  fill: var(--color-paper);
+}
+
+.cap-card--lifecycle:hover .cap-lc-node--2,
+.cap-card--lifecycle:focus-within .cap-lc-node--2 {
+  stroke: var(--color-accent);
+  stroke-width: 1.7;
+  transition-delay: 165ms;
+}
+
+.cap-card--lifecycle:hover .cap-lc-node--3,
+.cap-card--lifecycle:focus-within .cap-lc-node--3 {
+  stroke: var(--color-accent);
+  stroke-width: 1.7;
+  transition-delay: 259ms;
+}
+
+.cap-card--lifecycle:hover .cap-lc-checkpoint,
+.cap-card--lifecycle:focus-within .cap-lc-checkpoint {
+  fill: var(--color-accent);
+  transform: scale(1.18);
+  transition-delay: 306ms;
+}
+
+.cap-card--lifecycle:hover .cap-lc-checkpoint-ring,
+.cap-card--lifecycle:focus-within .cap-lc-checkpoint-ring {
+  animation: cap-cp-pulse 753ms ease-out 329ms 1 both;
+}
+
+.cap-card--lifecycle:hover .cap-lc-label,
+.cap-card--lifecycle:focus-within .cap-lc-label {
+  fill: var(--color-ink);
+}
+
+.cap-card--lifecycle:hover .cap-lc-label--2,
+.cap-card--lifecycle:focus-within .cap-lc-label--2 {
+  transition-delay: 165ms;
+}
+
+.cap-card--lifecycle:hover .cap-lc-label--3,
+.cap-card--lifecycle:focus-within .cap-lc-label--3 {
+  transition-delay: 259ms;
+}
+
+.cap-card--lifecycle:hover .cap-lc-sub,
+.cap-card--lifecycle:focus-within .cap-lc-sub {
+  fill: #6E7178;
+}
+
+.cap-card--lifecycle:hover .cap-lc-sub--cp,
+.cap-card--lifecycle:focus-within .cap-lc-sub--cp {
+  fill: #52555C;
+}
+
+.cap-card--lifecycle:hover .cap-lc-fork-label,
+.cap-card--lifecycle:focus-within .cap-lc-fork-label {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 329ms ease 659ms, transform 353ms cubic-bezier(0.22, 1, 0.36, 1) 659ms;
+}
+
+/* Micro-Animation Keyframes */
+@keyframes cap-cursor-blink {
+  0%, 54% {
+    opacity: 1;
+  }
+  55%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes cap-dot-halo {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-accent) 45%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-accent) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-accent) 0%, transparent);
+  }
+}
+
+@keyframes cap-vol-dot {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-accent) 45%, transparent);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.3);
+    box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-accent) 0%, transparent);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@keyframes cap-vol-commit {
+  0% {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes cap-vol-file {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cap-draw-path {
+  0% {
+    stroke-dashoffset: 102;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cap-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes cap-dot-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes cap-svg-ripple {
+  0% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+@keyframes cap-secret-reveal {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes cap-cp-pulse {
+  0% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+/* Touch / No-Hover Devices: keep LEARN MORE and Lifecycle FORK branches visible */
+@media (hover: none) {
+  .cap-link {
+    opacity: 1;
+    transform: none;
+  }
+
+  .cap-lc-fork {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .cap-lc-fork-dot {
+    opacity: 1;
+    transform: none;
+  }
+
+  .cap-lc-fork-label {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Reduced Motion: disable animations & spatial transforms, keep calm visibility & subtle color changes */
+@media (prefers-reduced-motion: reduce) {
+  .cap-link {
+    transform: none;
+  }
+
+  .cap-terminal-cursor,
+  .cap-card--execution:hover .cap-terminal-cursor,
+  .cap-card--execution:focus-within .cap-terminal-cursor,
+  .cap-card--network:hover .cap-net-row--active .cap-net-dot,
+  .cap-card--network:focus-within .cap-net-row--active .cap-net-dot,
+  .cap-card--volumes:hover .cap-tree-dot,
+  .cap-card--volumes:focus-within .cap-tree-dot,
+  .cap-card--volumes:hover .cap-tree-commit,
+  .cap-card--volumes:focus-within .cap-tree-commit,
+  .cap-card--volumes:hover .cap-tree-file--plot,
+  .cap-card--volumes:focus-within .cap-tree-file--plot,
+  .cap-card--tasks:hover .cap-spark-line,
+  .cap-card--tasks:focus-within .cap-spark-line,
+  .cap-card--tasks:hover .cap-spark-area,
+  .cap-card--tasks:focus-within .cap-spark-area,
+  .cap-card--tasks:hover .cap-spark-marker,
+  .cap-card--tasks:focus-within .cap-spark-marker,
+  .cap-card--tasks:hover .cap-spark-dot,
+  .cap-card--tasks:focus-within .cap-spark-dot,
+  .cap-card--tasks:hover .cap-spark-ring,
+  .cap-card--tasks:focus-within .cap-spark-ring,
+  .cap-card--tasks:hover .cap-spark-p95,
+  .cap-card--tasks:focus-within .cap-spark-p95,
+  .cap-card--secrets:hover .cap-vault-token,
+  .cap-card--secrets:focus-within .cap-vault-token,
+  .cap-card--secrets:hover .cap-vault-arrow-stem,
+  .cap-card--secrets:focus-within .cap-vault-arrow-stem,
+  .cap-card--secrets:hover .cap-vault-arrow-head,
+  .cap-card--secrets:focus-within .cap-vault-arrow-head,
+  .cap-card--lifecycle:hover .cap-lc-checkpoint-ring,
+  .cap-card--lifecycle:focus-within .cap-lc-checkpoint-ring {
+    animation: none;
+  }
+
+  .cap-terminal-out-line,
+  .cap-net-row--active .cap-net-wire::after,
+  .cap-net-trace-rect,
+  .cap-lc-progress,
+  .cap-lc-progress-dash,
+  .cap-lc-fork,
+  .cap-lc-fork-dot,
+  .cap-lc-fork-label {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .cap-lc-progress {
+    stroke-dashoffset: 0;
+  }
+
+  .cap-lc-fork {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .cap-lc-fork-dot {
+    opacity: 1;
+    transform: none;
+  }
+
+  .cap-lc-fork-label {
+    opacity: 1;
+    transform: none;
+  }
+
+  .cap-card--lifecycle:hover .cap-lc-checkpoint,
+  .cap-card--lifecycle:focus-within .cap-lc-checkpoint {
+    transform: none;
+  }
+}
+
+/* Forced Colors Mode */
+@media (forced-colors: active) {
+  .cap-card {
+    border: 1px solid CanvasText;
+  }
+
+  .cap-link {
+    opacity: 1;
+    transform: none;
+  }
+
+  .cap-card:has(.cap-link:focus-visible) {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* Responsive: Tablet (<= 1024px) */
+@media (max-width: 1024px) {
+  .capabilities-inner {
+    padding-block: 56px;
+    padding-inline: 32px;
+    gap: 32px;
+  }
+
+  .capabilities-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .capabilities-lead {
+    inline-size: min(100%, 600px);
+  }
+
+  .cap-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cap-card--execution,
+  .cap-card--network,
+  .cap-card--volumes,
+  .cap-card--tasks,
+  .cap-card--secrets {
+    grid-column: span 1;
+    min-block-size: 310px;
+  }
+
+  .cap-card--lifecycle {
+    grid-column: span 2;
+    min-block-size: 236px;
+  }
+
+  .cap-card {
+    padding: 28px;
+  }
+}
+
+/* Responsive: Mobile (<= 768px) */
+@media (max-width: 768px) {
+  .capabilities-inner {
+    padding-block: 48px;
+    padding-inline: 20px;
+    gap: 28px;
+  }
+
+  .cap-bento {
+    grid-template-columns: 1fr;
+  }
+
+  .cap-card--execution,
+  .cap-card--network,
+  .cap-card--volumes,
+  .cap-card--tasks,
+  .cap-card--secrets,
+  .cap-card--lifecycle {
+    grid-column: span 1;
+    min-block-size: auto;
+  }
+
+  .cap-card {
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .cap-terminal {
+    min-block-size: 164px;
+  }
+
+  .cap-terminal-body {
+    padding-inline: 16px;
+  }
+
+  .cap-terminal-output {
+    inset-inline: 16px;
+  }
+
+  .cap-terminal-cmd {
+    font-size: 0.84375rem;
+  }
+
+  .cap-net-port {
+    inline-size: 64px;
+  }
+
+  .cap-net-wire {
+    inline-size: 12px;
+  }
+
+  .cap-net-url {
+    padding-inline: 12px;
+  }
+
+  .cap-net-egress-heading {
+    inline-size: 68px;
+  }
+
+  .cap-net-egress-action {
+    inline-size: 52px;
+  }
+
+  .cap-lifecycle-svg {
+    min-inline-size: 620px;
+  }
+
+  .cap-footer {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+}
+}
