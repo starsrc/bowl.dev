@@ -1,0 +1,241 @@
+{
+  "defaultSlug": "introduction",
+  "tabs": [
+    {
+      "id": "overview",
+      "label": "概览",
+      "firstSlug": "introduction"
+    },
+    {
+      "id": "quickstart",
+      "label": "快速上手",
+      "firstSlug": "quickstart"
+    },
+    {
+      "id": "guides",
+      "label": "使用指南",
+      "firstSlug": "features/images"
+    },
+    {
+      "id": "reference",
+      "label": "参考",
+      "firstSlug": "reference/cli"
+    }
+  ],
+  "groups": [
+    {
+      "id": "introduction",
+      "tab": "overview",
+      "label": "介绍",
+      "items": [
+        {
+          "slug": "introduction",
+          "title": "Bowl 简介",
+          "file": "introduction.md"
+        },
+        {
+          "slug": "introduction/concepts",
+          "title": "核心概念",
+          "file": "introduction/concepts.md"
+        }
+      ]
+    },
+    {
+      "id": "quickstart",
+      "tab": "quickstart",
+      "label": "快速上手",
+      "items": [
+        {
+          "slug": "quickstart",
+          "title": "安装 Bowl",
+          "file": "quickstart.md"
+        },
+        {
+          "slug": "quickstart/first-sandbox",
+          "title": "运行第一个沙箱",
+          "file": "quickstart/first-sandbox.md"
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "tab": "guides",
+      "label": "核心特性",
+      "items": [
+        {
+          "slug": "features/images",
+          "title": "镜像管理",
+          "file": "features/images.md"
+        },
+        {
+          "slug": "features/volumes",
+          "title": "数据卷与版本控制",
+          "file": "features/volumes.md"
+        },
+        {
+          "slug": "features/volume-files",
+          "title": "宿主机文件访问与挂载",
+          "file": "features/volume-files.md"
+        },
+        {
+          "slug": "features/sandboxes",
+          "title": "沙箱",
+          "file": "features/sandboxes.md"
+        },
+        {
+          "slug": "features/egress",
+          "title": "出口管控与密钥注入",
+          "file": "features/egress.md"
+        },
+        {
+          "slug": "features/ingress",
+          "title": "入口路由",
+          "file": "features/ingress.md"
+        }
+      ]
+    },
+    {
+      "id": "deployment",
+      "tab": "guides",
+      "label": "部署",
+      "items": [
+        {
+          "slug": "deployment",
+          "title": "生产环境部署",
+          "file": "deployment.md"
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "tab": "guides",
+      "label": "性能测试与调优运维",
+      "items": [
+        {
+          "slug": "operations/benchmarks",
+          "title": "性能基准测试",
+          "file": "operations/benchmarks.md"
+        },
+        {
+          "slug": "operations/tuning",
+          "title": "性能调优",
+          "file": "operations/tuning.md"
+        },
+        {
+          "slug": "operations/monitoring",
+          "title": "监控与日常运维",
+          "file": "operations/monitoring.md"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "tab": "guides",
+      "label": "安全",
+      "items": [
+        {
+          "slug": "security",
+          "title": "安全与加固",
+          "file": "security.md"
+        }
+      ]
+    },
+    {
+      "id": "tutorials",
+      "tab": "guides",
+      "label": "教程",
+      "items": [
+        {
+          "slug": "tutorials/agent-branching",
+          "title": "为 AI Agent 工作区创建分支与回滚",
+          "file": "tutorials/agent-branching.md"
+        },
+        {
+          "slug": "tutorials/egress-secrets",
+          "title": "通过出口密钥注入安全调用外部 API",
+          "file": "tutorials/egress-secrets.md"
+        },
+        {
+          "slug": "tutorials/expose-service",
+          "title": "从沙箱对外暴露 Web 服务",
+          "file": "tutorials/expose-service.md"
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "tab": "reference",
+      "label": "参考",
+      "items": [
+        {
+          "slug": "reference/cli",
+          "title": "命令行参考",
+          "file": "reference/cli.md"
+        },
+        {
+          "slug": "reference/configuration",
+          "title": "配置文件参考",
+          "file": "reference/configuration.md"
+        },
+        {
+          "slug": "reference/http-api",
+          "title": "HTTP API 参考",
+          "file": "reference/http-api.md"
+        },
+        {
+          "slug": "reference/requirements",
+          "title": "系统要求与当前限制",
+          "file": "reference/requirements.md"
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "tab": "reference",
+      "label": "常见问题",
+      "items": [
+        {
+          "slug": "faq",
+          "title": "常见问题（FAQ）",
+          "file": "faq.md"
+        }
+      ]
+    },
+    {
+      "id": "development",
+      "tab": "reference",
+      "label": "开发",
+      "items": [
+        {
+          "slug": "development",
+          "title": "从源码构建与参与贡献",
+          "file": "development.md"
+        }
+      ]
+    },
+    {
+      "id": "community",
+      "tab": "reference",
+      "label": "社区",
+      "items": [
+        {
+          "slug": "community",
+          "title": "社区与支持",
+          "file": "community.md"
+        }
+      ]
+    },
+    {
+      "id": "release-notes",
+      "tab": "reference",
+      "label": "版本更新",
+      "items": [
+        {
+          "slug": "release-notes",
+          "title": "版本更新",
+          "file": "release-notes.md"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html
+  lang="{{HTML_LANG}}"
+  class="docs-page"
+  data-docs-base="{{BASE}}"
+  data-docs-locale="{{LOCALE}}"
+  data-search-index="{{SEARCH_INDEX_URL}}"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#FFFFFD" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)" />
+    <script>
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem("bowl-docs-theme");
+        } catch (_) {}
+        var mode = stored === "dark" || stored === "light" ? stored : "system";
+        var sysDark =
+          window.matchMedia &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme =
+          mode === "system" ? (sysDark ? "dark" : "light") : mode;
+        document.documentElement.dataset.themeMode = mode;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = mode === "system" ? "light dark" : mode;
+      })();
+    </script>
+    <title>{{PAGE_TITLE}}</title>
+    <meta name="description" content="{{META_DESCRIPTION}}" />
+    {{HEAD_LINKS}}
+    <link rel="icon" type="image/svg+xml" href="{{BASE}}favicon.svg?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..700;1,600..700&family=JetBrains+Mono:wght@400..700&display=swap"
+    />
+    <link rel="stylesheet" href="/src/styles/docs.css" />
+  </head>
+  <body id="top">
+    <a class="skip-link visually-hidden" href="#docs-main">{{SKIP_TO_CONTENT}}</a>
+
+    <div class="header-sentinel" aria-hidden="true"></div>
+    <div class="docs-header-sticky">
+      <header class="docs-header">
+        <div class="docs-header__top">
+          <div class="docs-header__brand">
+            <a class="brand-mark brand-mark--docs" href="{{HOME_URL}}" aria-label="{{HOME_ARIA}}">
+              <span class="brand-mark__word">Bowl</span><span class="brand-mark__suffix">.dev</span>
+            </a>
+          </div>
+
+          <div class="docs-header__search-wrap">
+            <button
+              type="button"
+              class="docs-search-trigger"
+              command="show-modal"
+              commandfor="docs-search-dialog"
+              aria-label="{{SEARCH_ARIA}}"
+            >
+              <span class="docs-search-trigger__left">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.4" />
+                  <line x1="10.8" y1="10.8" x2="14" y2="14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                </svg>
+                <span class="docs-search-trigger__placeholder">{{SEARCH_PLACEHOLDER}}</span>
+              </span>
+              <kbd class="docs-search-trigger__kbd" data-search-kbd>⌘K</kbd>
+            </button>
+          </div>
+
+          <div class="docs-header__actions">
+            <a
+              class="btn btn--ghost btn--sm docs-desktop-only"
+              href="https://github.com/starsrc/bowl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+
+            <button
+              id="docs-theme-trigger"
+              type="button"
+              class="docs-icon-btn docs-theme-btn"
+              popovertarget="docs-theme-menu"
+              popovertargetaction="toggle"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="docs-theme-menu"
+              aria-label="{{THEME_TOGGLE_ARIA}}"
+              title="{{THEME_TOGGLE_ARIA}}"
+            >
+              <svg class="docs-theme-icon docs-theme-icon--system" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="2" y="2.75" width="12" height="8.25" rx="1.6" stroke="currentColor" stroke-width="1.35" />
+                <path d="M5.75 13.25H10.25M8 11V13.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+              </svg>
+              <svg class="docs-theme-icon docs-theme-icon--sun" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.35" />
+                <path d="M8 1.75V3.1M8 12.9V14.25M1.75 8H3.1M12.9 8H14.25M3.58 3.58L4.54 4.54M11.46 11.46L12.42 12.42M12.42 3.58L11.46 4.54M4.54 11.46L3.58 12.42" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+              </svg>
+              <svg class="docs-theme-icon docs-theme-icon--moon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M13.25 9.85A5.5 5.5 0 0 1 6.15 2.75a5.6 5.6 0 1 0 7.1 7.1Z" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div id="docs-theme-menu" class="docs-menu-popover docs-menu-popover--theme" popover="auto">
+              <div class="docs-menu" role="menu" aria-labelledby="docs-theme-trigger">
+                <button type="button" class="docs-menu__item" role="menuitemradio" aria-checked="false" data-theme-option="light">
+                  <svg class="docs-menu__icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.35" />
+                    <path d="M8 1.75V3.1M8 12.9V14.25M1.75 8H3.1M12.9 8H14.25M3.58 3.58L4.54 4.54M11.46 11.46L12.42 12.42M12.42 3.58L11.46 4.54M4.54 11.46L3.58 12.42" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+                  </svg>
+                  <span class="docs-menu__label">{{THEME_LIGHT_LABEL}}</span>
+                  <svg class="docs-menu__check" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8.5L6.5 11.5L12.8 4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <button type="button" class="docs-menu__item" role="menuitemradio" aria-checked="false" data-theme-option="dark">
+                  <svg class="docs-menu__icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M13.25 9.85A5.5 5.5 0 0 1 6.15 2.75a5.6 5.6 0 1 0 7.1 7.1Z" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span class="docs-menu__label">{{THEME_DARK_LABEL}}</span>
+                  <svg class="docs-menu__check" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8.5L6.5 11.5L12.8 4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <button type="button" class="docs-menu__item" role="menuitemradio" aria-checked="true" data-theme-option="system">
+                  <svg class="docs-menu__icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <rect x="2" y="2.75" width="12" height="8.25" rx="1.6" stroke="currentColor" stroke-width="1.35" />
+                    <path d="M5.75 13.25H10.25M8 11V13.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+                  </svg>
+                  <span class="docs-menu__label">{{THEME_SYSTEM_LABEL}}</span>
+                  <svg class="docs-menu__check" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8.5L6.5 11.5L12.8 4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button
+              id="docs-lang-trigger"
+              type="button"
+              class="docs-icon-btn docs-lang-btn"
+              popovertarget="docs-lang-menu"
+              popovertargetaction="toggle"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="docs-lang-menu"
+              aria-label="{{LANG_MENU_ARIA}}"
+              title="{{LANG_MENU_ARIA}}"
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="5.6" stroke="currentColor" stroke-width="1.35" />
+                <ellipse cx="8" cy="8" rx="2.5" ry="5.6" stroke="currentColor" stroke-width="1.35" />
+                <path d="M2.65 8H13.35" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+              </svg>
+            </button>
+            <div id="docs-lang-menu" class="docs-menu-popover docs-menu-popover--lang" popover="auto">
+              <div class="docs-menu" role="menu" aria-labelledby="docs-lang-trigger">
+                <a class="docs-menu__item" role="menuitemradio" aria-checked="{{EN_CHECKED}}" href="{{EN_URL}}" lang="en" hreflang="en">
+                  <span class="docs-menu__label">English</span>
+                  <svg class="docs-menu__check" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8.5L6.5 11.5L12.8 4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+                <a class="docs-menu__item" role="menuitemradio" aria-checked="{{ZH_CHECKED}}" href="{{ZH_URL}}" lang="zh-CN" hreflang="zh-CN">
+                  <span class="docs-menu__label">简体中文</span>
+                  <svg class="docs-menu__check" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8.5L6.5 11.5L12.8 4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <a class="docs-mobile-cta docs-mobile-only" href="{{QUICKSTART_URL}}">
+              {{MOBILE_CTA_LABEL}}
+            </a>
+          </div>
+        </div>
+
+        <div class="docs-header__mobile-search">
+          <button
+            type="button"
+            class="docs-search-trigger docs-search-trigger--mobile"
+            command="show-modal"
+            commandfor="docs-search-dialog"
+            aria-label="{{SEARCH_ARIA}}"
+          >
+            <span class="docs-search-trigger__left">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                <circle cx="6.6" cy="6.6" r="4.35" stroke="currentColor" stroke-width="1.35" />
+                <path d="M10 10L12.75 12.75" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+              </svg>
+              <span class="docs-search-trigger__placeholder">{{SEARCH_MOBILE_PLACEHOLDER}}</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="docs-tabs-bar">
+          <nav class="docs-tabs-bar__inner" aria-label="Documentation sections">
+            {{TOP_TABS}}
+          </nav>
+        </div>
+      </header>
+    </div>
+
+    <div class="docs-layout">
+      <div class="docs-sidebar-wrap" data-can-scroll-up="false" data-can-scroll-down="false">
+        <div class="docs-sidebar-fade docs-sidebar-fade--top" aria-hidden="true">
+          <button
+            type="button"
+            class="docs-sidebar-scroll-btn"
+            data-sidebar-scroll="up"
+            aria-label="Scroll sidebar up"
+            tabindex="-1"
+          >
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 9.5L8 6L11.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <aside class="docs-sidebar" aria-label="Documentation navigation">
+          <nav class="docs-sidebar__nav" aria-label="Sidebar">
+            {{SIDEBAR_DESKTOP}}
+          </nav>
+        </aside>
+
+        <div class="docs-sidebar-fade docs-sidebar-fade--bottom" aria-hidden="true">
+          <button
+            type="button"
+            class="docs-sidebar-scroll-btn"
+            data-sidebar-scroll="down"
+            aria-label="Scroll sidebar down"
+            tabindex="-1"
+          >
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 6.5L8 10L11.5 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <main id="docs-main" class="docs-main" tabindex="-1">
+        <article class="docs-article">
+          <nav class="docs-breadcrumbs" aria-label="Breadcrumb">
+            <ol role="list">
+              {{BREADCRUMBS}}
+            </ol>
+          </nav>
+
+          <h1 class="docs-title">{{H1_TITLE}}</h1>
+          {{LEAD_BLOCK}}
+
+          <div class="docs-prose">
+            {{ARTICLE_HTML}}
+          </div>
+
+          <section class="docs-help-card" aria-labelledby="docs-help-heading">
+            <div class="docs-help-card__copy">
+              <h2 id="docs-help-heading" class="docs-help-card__title">{{HELP_TITLE}}</h2>
+              <p class="docs-help-card__desc">{{HELP_DESC}}</p>
+            </div>
+            <div class="docs-help-card__actions">
+              <a
+                class="btn btn--primary btn--sm"
+                href="https://github.com/starsrc/bowl/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {{HELP_ISSUES_BTN}}
+              </a>
+              <a class="btn btn--secondary btn--sm" href="{{FAQ_URL}}">
+                {{HELP_FAQ_BTN}}
+              </a>
+            </div>
+          </section>
+
+          {{PAGINATION_HTML}}
+        </article>
+      </main>
+
+      <aside class="{{TOC_CLASS}}" aria-label="{{TOC_ARIA}}">
+        <p class="docs-toc__label">{{TOC_HEADING}}</p>
+        <nav class="docs-toc__nav" aria-label="{{TOC_ARIA}}">
+          {{TOC_DESKTOP}}
+        </nav>
+      </aside>
+    </div>
+
+    <div class="docs-bottom-bar-wrap" role="region" aria-label="Page navigation controls">
+      <div class="docs-bottom-bar">
+        <button
+          type="button"
+          class="docs-bottom-bar__btn docs-bottom-bar__btn--menu"
+          command="show-modal"
+          commandfor="docs-nav-sheet"
+          aria-label="{{BOTTOM_BAR_DOCS_ARIA}}"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 3.2C2 2.75817 2.35817 2.4 2.8 2.4H5.6C6.92548 2.4 8 3.47452 8 4.8V13.4C8 12.6268 7.3732 12 6.6 12H2.8C2.35817 12 2 11.6418 2 11.2V3.2Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
+            <path d="M14 3.2C14 2.75817 13.6418 2.4 13.2 2.4H10.4C9.07452 2.4 8 3.47452 8 4.8V13.4C8 12.6268 8.6268 12 9.4 12H13.2C13.6418 12 14 11.6418 14 11.2V3.2Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
+          </svg>
+          <span>{{BOTTOM_BAR_DOCS}}</span>
+        </button>
+
+        <span class="docs-bottom-bar__divider" aria-hidden="true"{{OUTLINE_BTN_DISABLED}}></span>
+
+        <button
+          type="button"
+          class="docs-bottom-bar__btn docs-bottom-bar__btn--outline"
+          command="show-modal"
+          commandfor="docs-outline-sheet"
+          aria-label="{{BOTTOM_BAR_OUTLINE_ARIA}}"
+          {{OUTLINE_BTN_DISABLED}}
+        >
+          <span class="docs-bottom-bar__heading-wrap">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="2.75" cy="4" r="0.95" fill="currentColor" />
+              <circle cx="2.75" cy="8" r="0.95" fill="currentColor" />
+              <circle cx="2.75" cy="12" r="0.95" fill="currentColor" />
+              <path d="M5.75 4H13.25M5.75 8H13.25M5.75 12H13.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+            </svg>
+            <span class="docs-bottom-bar__heading" data-current-heading>{{CURRENT_HEADING}}</span>
+          </span>
+          <svg class="docs-bottom-bar__chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M3.25 8.75L7 5L10.75 8.75" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <dialog id="docs-nav-sheet" class="docs-sheet" closedby="any" aria-labelledby="docs-nav-sheet-title">
+      <div class="docs-sheet__header">
+        <h1 id="docs-nav-sheet-title" class="docs-sheet__title">{{NAV_SHEET_TITLE}}</h1>
+        <form method="dialog">
+          <button type="submit" class="docs-sheet__close" aria-label="{{NAV_SHEET_CLOSE_ARIA}}" autofocus>
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </form>
+      </div>
+      <nav class="docs-sheet__body" aria-label="{{NAV_SHEET_TITLE}}">
+        {{SIDEBAR_MOBILE}}
+      </nav>
+    </dialog>
+
+    <dialog id="docs-outline-sheet" class="docs-sheet" closedby="any" aria-labelledby="docs-outline-sheet-title">
+      <div class="docs-sheet__header">
+        <h1 id="docs-outline-sheet-title" class="docs-sheet__title">{{OUTLINE_SHEET_TITLE}}</h1>
+        <form method="dialog">
+          <button type="submit" class="docs-sheet__close" aria-label="{{OUTLINE_SHEET_CLOSE_ARIA}}" autofocus>
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3.5 3.5L10.5 10.5M10.5 3.5L3.5 10.5" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </form>
+      </div>
+      <nav class="docs-sheet__body docs-outline-sheet__body" aria-label="{{OUTLINE_SHEET_TITLE}}">
+        {{TOC_MOBILE}}
+      </nav>
+    </dialog>
+
+    <dialog id="docs-search-dialog" class="docs-search-dialog" closedby="any" aria-labelledby="docs-search-title">
+      <div class="docs-search-dialog__header">
+        <h1 id="docs-search-title" class="visually-hidden">{{SEARCH_ARIA}}</h1>
+        <svg class="docs-search-dialog__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.45" />
+          <line x1="10.8" y1="10.8" x2="14" y2="14" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" />
+        </svg>
+        <input
+          id="docs-search-input"
+          class="docs-search-dialog__input"
+          type="search"
+          placeholder="{{SEARCH_DIALOG_PLACEHOLDER}}"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="{{SEARCH_ARIA}}"
+          autofocus
+        />
+        <form method="dialog">
+          <button type="submit" class="docs-search-dialog__esc" aria-label="{{SEARCH_CLOSE_ARIA}}">Esc</button>
+        </form>
+      </div>
+      <div class="docs-search-dialog__body">
+        <div id="docs-search-results" class="docs-search-results" role="listbox" aria-label="{{SEARCH_RESULTS_ARIA}}"></div>
+        <p id="docs-search-status" class="docs-search-status" role="status"></p>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/docs.ts"></script>
+  </body>
+</html>

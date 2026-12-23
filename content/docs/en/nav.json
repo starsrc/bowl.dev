@@ -1,0 +1,241 @@
+{
+  "defaultSlug": "introduction",
+  "tabs": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "firstSlug": "introduction"
+    },
+    {
+      "id": "quickstart",
+      "label": "Quickstart",
+      "firstSlug": "quickstart"
+    },
+    {
+      "id": "guides",
+      "label": "Guides",
+      "firstSlug": "features/images"
+    },
+    {
+      "id": "reference",
+      "label": "Reference",
+      "firstSlug": "reference/cli"
+    }
+  ],
+  "groups": [
+    {
+      "id": "introduction",
+      "tab": "overview",
+      "label": "Introduction",
+      "items": [
+        {
+          "slug": "introduction",
+          "title": "Introduction to Bowl",
+          "file": "introduction.md"
+        },
+        {
+          "slug": "introduction/concepts",
+          "title": "Core concepts",
+          "file": "introduction/concepts.md"
+        }
+      ]
+    },
+    {
+      "id": "quickstart",
+      "tab": "quickstart",
+      "label": "Quickstart",
+      "items": [
+        {
+          "slug": "quickstart",
+          "title": "Install Bowl",
+          "file": "quickstart.md"
+        },
+        {
+          "slug": "quickstart/first-sandbox",
+          "title": "Run your first sandbox",
+          "file": "quickstart/first-sandbox.md"
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "tab": "guides",
+      "label": "Core features",
+      "items": [
+        {
+          "slug": "features/images",
+          "title": "Images",
+          "file": "features/images.md"
+        },
+        {
+          "slug": "features/volumes",
+          "title": "Volumes and version control",
+          "file": "features/volumes.md"
+        },
+        {
+          "slug": "features/volume-files",
+          "title": "Host file access and mounts",
+          "file": "features/volume-files.md"
+        },
+        {
+          "slug": "features/sandboxes",
+          "title": "Sandboxes",
+          "file": "features/sandboxes.md"
+        },
+        {
+          "slug": "features/egress",
+          "title": "Egress and secret injection",
+          "file": "features/egress.md"
+        },
+        {
+          "slug": "features/ingress",
+          "title": "Ingress routing",
+          "file": "features/ingress.md"
+        }
+      ]
+    },
+    {
+      "id": "deployment",
+      "tab": "guides",
+      "label": "Deployment",
+      "items": [
+        {
+          "slug": "deployment",
+          "title": "Production deployment",
+          "file": "deployment.md"
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "tab": "guides",
+      "label": "Performance and operations",
+      "items": [
+        {
+          "slug": "operations/benchmarks",
+          "title": "Benchmarks",
+          "file": "operations/benchmarks.md"
+        },
+        {
+          "slug": "operations/tuning",
+          "title": "Performance tuning",
+          "file": "operations/tuning.md"
+        },
+        {
+          "slug": "operations/monitoring",
+          "title": "Monitoring and maintenance",
+          "file": "operations/monitoring.md"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "tab": "guides",
+      "label": "Security",
+      "items": [
+        {
+          "slug": "security",
+          "title": "Security and hardening",
+          "file": "security.md"
+        }
+      ]
+    },
+    {
+      "id": "tutorials",
+      "tab": "guides",
+      "label": "Tutorials",
+      "items": [
+        {
+          "slug": "tutorials/agent-branching",
+          "title": "Branch and roll back an AI agent workspace",
+          "file": "tutorials/agent-branching.md"
+        },
+        {
+          "slug": "tutorials/egress-secrets",
+          "title": "Call external APIs with egress secret injection",
+          "file": "tutorials/egress-secrets.md"
+        },
+        {
+          "slug": "tutorials/expose-service",
+          "title": "Expose a web service from a sandbox",
+          "file": "tutorials/expose-service.md"
+        }
+      ]
+    },
+    {
+      "id": "reference",
+      "tab": "reference",
+      "label": "Reference",
+      "items": [
+        {
+          "slug": "reference/cli",
+          "title": "CLI reference",
+          "file": "reference/cli.md"
+        },
+        {
+          "slug": "reference/configuration",
+          "title": "Configuration reference",
+          "file": "reference/configuration.md"
+        },
+        {
+          "slug": "reference/http-api",
+          "title": "HTTP API reference",
+          "file": "reference/http-api.md"
+        },
+        {
+          "slug": "reference/requirements",
+          "title": "System requirements and limitations",
+          "file": "reference/requirements.md"
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "tab": "reference",
+      "label": "FAQ",
+      "items": [
+        {
+          "slug": "faq",
+          "title": "Frequently asked questions",
+          "file": "faq.md"
+        }
+      ]
+    },
+    {
+      "id": "development",
+      "tab": "reference",
+      "label": "Development",
+      "items": [
+        {
+          "slug": "development",
+          "title": "Build from source and contribute",
+          "file": "development.md"
+        }
+      ]
+    },
+    {
+      "id": "community",
+      "tab": "reference",
+      "label": "Community",
+      "items": [
+        {
+          "slug": "community",
+          "title": "Community and support",
+          "file": "community.md"
+        }
+      ]
+    },
+    {
+      "id": "release-notes",
+      "tab": "reference",
+      "label": "Release notes",
+      "items": [
+        {
+          "slug": "release-notes",
+          "title": "Release notes",
+          "file": "release-notes.md"
+        }
+      ]
+    }
+  ]
+}
