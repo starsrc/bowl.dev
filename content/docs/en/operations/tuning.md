@@ -114,7 +114,7 @@ You can also pass `--ingress-max-bytes-per-sec` (default `0`, disabled) on `bowl
 ## Workflow patterns that improve speed
 
 - **Wait only when you need to fork**: `bowl sandbox commit` returns as soon as the snapshot is recorded, while cache materialization runs in the background. Pass `--wait` (or `--commit` on `bowl sandbox fork`) only when an immediate downstream fork or mount depends on the new commit.
-- **Mount read-only when possible**: Pass `--ro` to `bowl sandbox create` or `bowl sandbox fork` for evaluation or inspection sandboxes that don't need writable disks. Read-only sandboxes skip per-branch delta allocation (`1.5 KiB` per fork in benchmarks).
+- **Mount read-only when possible**: Pass `--ro` to `bowl sandbox create` or `bowl sandbox fork` for evaluation or inspection sandboxes that don't need writable disks. Read-only sandboxes skip per-branch delta allocation (`1.8 KiB` per fork in benchmarks).
 - **Prune stale branches and unused images**: Removing abandoned experiment branches triggers `reclaim_layer` tasks automatically, and running `bowl gc` prunes unreferenced OCI images and layers.
 
 ## Diagnose bottlenecks before changing knobs
@@ -128,5 +128,5 @@ Enable the local observability server (`observability.admin_addr: "127.0.0.1:909
 ## Next steps
 
 - Learn how to collect metrics and capture runtime traces in [Monitoring and maintenance](/docs/operations/monitoring/).
-- Review baseline bare-metal numbers in [Benchmarks](/docs/operations/benchmarks/).
+- Review baseline numbers in [Benchmarks](/docs/operations/benchmarks/).
 - Look up all tuning parameters in the [Configuration reference](/docs/reference/configuration/).

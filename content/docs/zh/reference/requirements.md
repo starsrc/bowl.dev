@@ -41,7 +41,7 @@ curl -fsSL https://raw.githubusercontent.com/starsrc/Bowl/main/install.sh | bash
 
 | 依赖组件 | 版本 / 要求 | 用途 |
 | --- | --- | --- |
-| PostgreSQL | 可访问的 PostgreSQL 服务（裸金属基准测试基于 PostgreSQL 16.16 验证；开发测试环境使用 PostgreSQL 17） | 必填元数据存储，保存数据卷、存储层、镜像、沙箱、出口策略、加密密钥、审计日志与任务队列 |
+| PostgreSQL | 可访问的 PostgreSQL 服务（基准测试基于 PostgreSQL 17.12 验证） | 必填元数据存储，保存数据卷、存储层、镜像、沙箱、出口策略、加密密钥、审计日志与任务队列 |
 | Go | `1.26.5` | 从源码编译 `bowld`、`bowl` 与 `bowl-agent`（`install.sh` 会自动安装） |
 | Firecracker 与 Jailer | `v1.11.0`（`install.sh` 默认安装版本） | MicroVM 虚拟化引擎与可选的生产环境 chroot/cgroup 隔离封装 |
 | 客体 Linux 内核 | 未压缩的 `vmlinux`（`install.sh` 默认下载 `6.1.x`） | Firecracker microVM 启动内核 |

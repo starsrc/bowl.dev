@@ -41,7 +41,7 @@ curl -fsSL https://raw.githubusercontent.com/starsrc/Bowl/main/install.sh | bash
 
 | Dependency | Version / Requirement | Purpose |
 | --- | --- | --- |
-| PostgreSQL | Reachable PostgreSQL server (bare-metal benchmarks verified on PostgreSQL 16.16; dev harness uses PostgreSQL 17) | Required metadata store for volumes, layers, images, sandboxes, egress policies, encrypted secrets, audit logs, and tasks |
+| PostgreSQL | Reachable PostgreSQL server (benchmarks verified on PostgreSQL 17.12) | Required metadata store for volumes, layers, images, sandboxes, egress policies, encrypted secrets, audit logs, and tasks |
 | Go | `1.26.5` | Required to compile `bowld`, `bowl`, and `bowl-agent` from source (installed automatically by `install.sh`) |
 | Firecracker and Jailer | `v1.11.0` (default installed by `install.sh`) | MicroVM hypervisor and optional production chroot/cgroup wrapper |
 | Guest Linux kernel | Uncompressed `vmlinux` (`6.1.x` downloaded by `install.sh`) | Boot kernel for Firecracker microVMs |
