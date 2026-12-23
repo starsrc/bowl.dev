@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
+import { docsPlugin } from "./scripts/vite-docs-plugin";
 
 function htmlPartialsPlugin(): Plugin {
   const rootDir = __dirname;
@@ -32,7 +33,7 @@ function htmlPartialsPlugin(): Plugin {
 
 export default defineConfig({
   base: process.env.GITHUB_PAGES_BASE || "/",
-  plugins: [htmlPartialsPlugin()],
+  plugins: [htmlPartialsPlugin(), docsPlugin()],
   build: {
     target: "es2022",
   },
