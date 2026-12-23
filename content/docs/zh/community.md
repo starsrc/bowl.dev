@@ -8,12 +8,12 @@ lead: 通过 GitHub 与 Telegram 联系 Bowl 维护者和社区用户，了解�
 
 Bowl 维护以下官方公开渠道：
 
-- **GitHub Issues**：在 [starsrc/Bowl Issues](https://github.com/starsrc/Bowl/issues) 反馈故障、提出需求并跟踪进展。
+- **GitHub Issues**：在 [starsrc/Bowl Issues](https://github.com/starsrc/Bowl/issues) 反馈故障、提出需求并与维护者协作。Bowl 仅接受 Issue，不接受外部 Pull Request。
 - **Telegram 交流群**：在 [Bowl Telegram 群组](https://t.me/ai_infra_bowl) 提问、交流使用实践并与维护者和其他运维人员讨论。
-- **源码仓库**：在 [starsrc/Bowl](https://github.com/starsrc/Bowl) 浏览源码和提交 Pull Request。
+- **源码仓库**：在 [starsrc/Bowl](https://github.com/starsrc/Bowl) 浏览源码与提交历史。
 
 > [!NOTE]
-> Bowl 当前未运营官方 Discord 服务器、Slack 工作区、邮件列表或 GitHub Discussions。
+> Bowl 仅通过 GitHub Issues 接受协作与贡献（不接受外部 Pull Request），且当前未运营官方 Discord 服务器、Slack 工作区、邮件列表或 GitHub Discussions。
 
 ## 提交故障报告
 
@@ -35,4 +35,4 @@ Bowl 基于 **MIT License** 开源（`Copyright (c) 2026 starsrc`）。完整许
 ## 下一步
 
 - 在 [常见问题（FAQ）](/zh/docs/faq/) 中查阅常见故障排查方法。
-- 在 [从源码构建与参与贡献](/zh/docs/development/) 中搭建本地开发环境并参与贡献。
+- 在 [从源码构建与参与贡献](/zh/docs/development/) 中搭建本地开发环境并查看仅通过 Issue 协作的说明。

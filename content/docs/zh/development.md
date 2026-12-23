@@ -1,7 +1,7 @@
 ---
 title: 从源码构建与参与贡献
-description: 搭建本地 Go 开发环境、编译 Bowl 二进制文件、运行测试并向仓库提交贡献。
-lead: 从源码编译 bowld、bowl 与 bowl-agent，在 PostgreSQL 上运行 Go 测试套件，并遵循仓库的开发与贡献规范。
+description: 搭建本地 Go 开发环境、编译 Bowl 二进制文件、运行测试并了解如何通过 GitHub Issues 参与协作。
+lead: 从源码编译 bowld、bowl 与 bowl-agent，在 PostgreSQL 上运行 Go 测试套件，并了解如何通过 GitHub Issues 与维护者协作和反馈。
 ---
 
 ## 前提条件
@@ -102,17 +102,24 @@ sqlc generate
 
 ## 参与贡献
 
-仓库尚未提供独立的 `CONTRIBUTING.md`。向 [starsrc/Bowl](https://github.com/starsrc/Bowl) 提交 Pull Request 时，遵循以下约定：
+> [!IMPORTANT]
+> Bowl 仅通过 [GitHub Issues](https://github.com/starsrc/Bowl/issues) 接受协作与贡献，不接受外部 Pull Request。
 
-- **保持改动克制聚焦**：遵循 YAGNI 与 KISS 原则，优先提交范围清晰的小型 Pull Request，并为改动补充对应测试。
-- **启用仓库预提交钩子**：仓库自带 `.githooks/pre-commit`，借助 `ast-grep`（`.githooks/nocomments.yml`）检查 `.go` 文件中不含注释。提交代码前先启用钩子：
+如果你希望参与协作或贡献想法，直接在 [GitHub Issues](https://github.com/starsrc/Bowl/issues) 提交 Issue：
+
+- **反馈故障**：提供运行环境、最小复现命令、错误输出以及脱敏后的配置（见[提交故障报告](/zh/docs/community/)）。
+- **提出需求或改进建议**：描述你要解决的问题、实际使用场景及设计思路；构思方案时保持克制，遵循 YAGNI 与 KISS 原则。
+- **反馈文档或性能问题**：指出不够清晰的文档说明、过时参数或你的裸金属压测结果。
+
+在本地复现问题或调试源码时，可以参考仓库的开发约定：
+
+- **启用仓库预提交钩子**：仓库自带 `.githooks/pre-commit`，借助 `ast-grep`（`.githooks/nocomments.yml`）检查 `.go` 文件中不含注释：
 
   ```bash
   git config core.hooksPath .githooks
   ```
 
-- **提交前完成本地验证**：确保 `go test ./...` 全部通过（修改 SQL 后同步运行 `sqlc generate`），且工作区无遗留未提交文件。
-- **较大改动先发起讨论**：在实现大型特性或架构调整前，先在 [GitHub Issues](https://github.com/starsrc/Bowl/issues) 创建 Issue 讨论范围与方案。
+- **本地测试验证**：运行 `go test ./...`（修改 SQL 后同步运行 `sqlc generate`），确认当前测试套件表现。
 
 ## 下一步
 
