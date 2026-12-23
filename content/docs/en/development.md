@@ -1,7 +1,7 @@
 ---
 title: Build from source and contribute
-description: Set up a local Go development environment, build Bowl binaries, run tests, and contribute changes.
-lead: Build bowld, bowl, and bowl-agent from source, run the Go test suite against PostgreSQL, and follow the repository's coding and contribution conventions.
+description: Set up a local Go development environment, build Bowl binaries, run tests, and collaborate through GitHub Issues.
+lead: Build bowld, bowl, and bowl-agent from source, run the Go test suite against PostgreSQL, and learn how to collaborate with maintainers through GitHub Issues.
 ---
 
 ## Prerequisites
@@ -102,17 +102,24 @@ sqlc generate
 
 ## Contribution guidelines
 
-Bowl doesn't have a standalone `CONTRIBUTING.md` file yet, so follow these repository conventions when submitting pull requests to [starsrc/Bowl](https://github.com/starsrc/Bowl):
+> [!IMPORTANT]
+> Bowl accepts contributions and collaboration through [GitHub Issues](https://github.com/starsrc/Bowl/issues) only. The repository doesn't accept external pull requests.
 
-- **Keep changes focused**: Follow YAGNI (You Aren't Gonna Need It) and KISS (Keep It Simple, Stupid). Prefer small, targeted pull requests with tests covering the behavior you change.
-- **Enable the repository pre-commit hook**: Bowl includes `.githooks/pre-commit`, which uses `ast-grep` (`.githooks/nocomments.yml`) to enforce zero comments in `.go` files. Enable it before committing:
+To contribute or collaborate with the maintainers, open an issue on [GitHub Issues](https://github.com/starsrc/Bowl/issues):
+
+- **Report bugs**: Share your environment, minimal reproduction commands, observed errors, and redacted configuration (see [Reporting bugs](/docs/community/)).
+- **Propose features or improvements**: Describe the problem you want to solve, your use case, and any design suggestions. Follow YAGNI (You Aren't Gonna Need It) and KISS (Keep It Simple, Stupid) when scoping proposals.
+- **Share documentation or benchmark feedback**: Flag unclear instructions, outdated flags, or performance findings from your hardware.
+
+If you build or test local modifications while reproducing an issue:
+
+- **Enable the repository pre-commit hook**: Bowl includes `.githooks/pre-commit`, which uses `ast-grep` (`.githooks/nocomments.yml`) to enforce zero comments in `.go` files:
 
   ```bash
   git config core.hooksPath .githooks
   ```
 
-- **Verify before opening a pull request**: Run `go test ./...` (and `sqlc generate` if you changed SQL files) and make sure `git status` is clean.
-- **Open an issue for larger changes**: Before starting a major feature or architectural change, open an issue on [GitHub Issues](https://github.com/starsrc/Bowl/issues) to discuss scope and design.
+- **Run local verification**: Run `go test ./...` (and `sqlc generate` if you modified SQL files) to confirm behavior against the current test suite.
 
 ## Next steps
 

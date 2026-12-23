@@ -8,12 +8,12 @@ lead: Connect with Bowl maintainers and users on GitHub and Telegram, report bug
 
 Bowl maintains two official public channels:
 
-- **GitHub Issues**: Report bugs, request features, and track ongoing work at [starsrc/Bowl Issues](https://github.com/starsrc/Bowl/issues).
+- **GitHub Issues**: Report bugs, propose features, and collaborate with maintainers at [starsrc/Bowl Issues](https://github.com/starsrc/Bowl/issues). Bowl accepts issues only and doesn't accept external pull requests.
 - **Telegram group**: Ask questions, share use cases, and chat with maintainers and other operators in the [Bowl Telegram group](https://t.me/ai_infra_bowl).
-- **Source repository**: Browse source code and submit pull requests at [starsrc/Bowl](https://github.com/starsrc/Bowl).
+- **Source repository**: Browse the source code and commit history at [starsrc/Bowl](https://github.com/starsrc/Bowl).
 
 > [!NOTE]
-> Bowl doesn't operate an official Discord server, Slack workspace, mailing list, or GitHub Discussions forum.
+> Bowl accepts contributions through GitHub Issues only (no external pull requests) and doesn't operate an official Discord server, Slack workspace, mailing list, or GitHub Discussions forum.
 
 ## Reporting bugs
 
@@ -35,4 +35,4 @@ Bowl is open-source software licensed under the **MIT License** (`Copyright (c) 
 ## Next steps
 
 - Check common troubleshooting questions in the [Frequently asked questions](/docs/faq/).
-- Build Bowl from source and contribute changes in [Build from source and contribute](/docs/development/).
+- Build Bowl from source and review the issue-only collaboration policy in [Build from source and contribute](/docs/development/).
