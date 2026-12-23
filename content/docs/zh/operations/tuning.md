@@ -114,7 +114,7 @@ sandbox:
 ## 提升运行效率的使用习惯
 
 - **按需等待缓存就绪**：`bowl sandbox commit` 记录快照后立即返回，缓存构建在后台异步完成。仅在紧接着需要派生或挂载该新提交时才传入 `--wait`（或在 `bowl sandbox fork` 中使用 `--commit`）。
-- **优先使用只读挂载**：对于评测、只读检索类沙箱，在 `bowl sandbox create` 或 `bowl sandbox fork` 时传入 `--ro`。只读沙箱跳过增量盘分配，基准测试中单次派生边际开销仅 `1.5 KiB`。
+- **优先使用只读挂载**：对于评测、只读检索类沙箱，在 `bowl sandbox create` 或 `bowl sandbox fork` 时传入 `--ro`。只读沙箱跳过增量盘分配，基准测试中单次派生边际开销仅 `1.8 KiB`。
 - **定期清理废弃分支与无用镜像**：删除废弃实验分支会自动调度 `reclaim_layer` 回收空间；执行 `bowl gc` 可清理未被引用的 OCI 镜像与层。
 
 ## 调优前先定位瓶颈
@@ -128,5 +128,5 @@ sandbox:
 ## 下一步
 
 - 前往[监控与日常运维](/zh/docs/operations/monitoring/)配置指标采集与运行时追踪。
-- 在[性能基准测试](/zh/docs/operations/benchmarks/)中对照裸金属基线数据。
+- 在[性能基准测试](/zh/docs/operations/benchmarks/)中对照实测基线数据。
 - 在[配置文件参考](/zh/docs/reference/configuration/)中查阅全部可调参数。
